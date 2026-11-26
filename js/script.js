@@ -40,8 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   
       // 3. Animacion de carga (Simulando envio a cocina)
-    
-      
       // Cambiamos el botón para que muestre una ruedita giratoria de Bootstrap
       botonEnviar.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando a cocina...';
       botonEnviar.disabled = true; // Desactiva el botón para evitar doble clic
@@ -50,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
       Swal.fire({
         title: 'Enviando tu pedido a cocina...',
         html: 'Estamos confirmando los ingredientes con el taquero 🌮',
-        timer: 2000, // Tarda 2 segundos simulando la conexión
+        timer: 22000, // Tarda 2 segundos simulando la conexión
         timerProgressBar: true,
         allowOutsideClick: false,
         didOpen: () => {

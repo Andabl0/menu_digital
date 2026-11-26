@@ -1,0 +1,241 @@
+/* ==========================================================
+   ESTILOS EXCLUSIVOS PARA LOGIN · TACOS ANDABLO
+   ========================================================== */
+
+:root {
+  --color-rojo: #C8281E;
+  --color-rojo-oscuro: #9b1e16;
+  --color-naranja: #E65100;
+  --color-mostaza: #F2B705;
+  --color-fondo: #FFFBEF;
+  --color-texto: #2A1710;
+  --color-blanco: #FFFFFF;
+  --color-borde: #E8D9B8;
+  --color-gris-claro: #F8F9FA;
+  --color-muted: #6c757d;
+}
+
+body {
+  background-color: var(--color-fondo);
+  font-family: 'Nunito', sans-serif;
+  color: var(--color-texto);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Contenedor principal de la tarjeta dividida */
+.login-card {
+  background-color: var(--color-blanco);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(42, 23, 16, 0.12);
+  width: 100%;
+  max-width: 850px;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* En pantallas medianas y grandes se divide en 2 columnas */
+@media (min-width: 768px) {
+  .login-card {
+    flex-direction: row;
+  }
+}
+
+/* ----------------------------------------------------------
+   LADO IZQUIERDO: BANNER VISUAL CON DEGRADADO
+   ---------------------------------------------------------- */
+.login-banner {
+  background: linear-gradient(135deg, var(--color-rojo) 0%, var(--color-naranja) 100%);
+  color: var(--color-blanco);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+/* Círculos decorativos traslúcidos como la imagen de referencia */
+.circle-decor {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.circle-decor-top {
+  width: 100px;
+  height: 100px;
+  top: 20px;
+  left: 20px;
+}
+
+.circle-decor-bottom {
+  width: 130px;
+  height: 130px;
+  bottom: 25px;
+  right: 20px;
+}
+
+/* Contenido textual del banner */
+.login-banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.login-banner-logo {
+  height: 50px;
+  width: auto;
+  margin-bottom: 1.5rem;
+  object-fit: contain;
+}
+
+.login-banner-title {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif !important;
+  font-size: 1.8rem;
+  font-weight: 700 !important;
+  margin-bottom: 0.8rem;
+  color: var(--color-blanco);
+  letter-spacing: -0.5px;
+}
+
+.login-banner-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* ----------------------------------------------------------
+   LADO DERECHO: FORMULARIO LIMPIO
+   ---------------------------------------------------------- */
+.login-form-side {
+  background-color: var(--color-blanco);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1.1;
+}
+
+.login-form-title {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif !important;
+  font-weight: 700 !important;
+  color: #1a1a1a;
+  font-size: 1.8rem;
+  margin-bottom: 1.8rem;
+  letter-spacing: -0.5px;
+}
+
+/* Campos de entrada */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  font-family: 'Nunito', sans-serif;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 8px;
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: var(--color-rojo);
+  box-shadow: 0 0 0 3px rgba(200, 40, 30, 0.15);
+}
+
+.form-input::placeholder {
+  color: #adb5bd;
+}
+
+/* Ajuste cuando el input lleva el botón de ojito */
+.input-with-icon {
+  padding-right: 2.8rem;
+}
+
+/* Botón para ver/ocultar contraseña */
+.btn-toggle-eye {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.btn-toggle-eye:hover {
+  color: var(--color-rojo);
+}
+
+/* Botón principal de submit */
+.btn-submit-login {
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-rojo) 0%, var(--color-naranja) 100%);
+  color: var(--color-blanco);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.85rem;
+  cursor: pointer;
+  margin-top: 0.8rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 4px 12px rgba(200, 40, 30, 0.25);
+}
+
+.btn-submit-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(200, 40, 30, 0.35);
+  opacity: 0.95;
+}
+
+.btn-submit-login:active {
+  transform: translateY(0);
+}
+
+/* Enlace inferior de registro */
+.login-footer-text {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.login-footer-text a {
+  color: var(--color-rojo);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.login-footer-text a:hover {
+  color: var(--color-naranja);
+  text-decoration: underline;
+}
