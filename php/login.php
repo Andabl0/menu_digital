@@ -1,3 +1,91 @@
+<?php
+//Sesion Abierta
+session_start();
+
+//Conexion 
+require_once 'connect.php';
+
+//Variables
+$login_exitoso = false;
+$mensaje_error = "";
+$nombre_usuario = "";
+
+if (isset($_POST['btn_login'])) {
+
+    // Limpiamos los datos recibidos
+    $correo   = trim($_POST['correo'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    // Validamos que no vengan vacíos
+    if (!empty($correo) && !empty($password)) {
+
+        // 4. CONSULTA PREPARADA CON EL '?' (Ciberseguridad contra Inyección SQL)
+        $stmt = $conn->prepare("SELECT id_usuario, nombre, password FROM usuarios WHERE correo = ?");
+        $stmt->bind_param("s", $correo); // "s" = string (texto)
+        $stmt->execute();
+        $resultado = $stmt->get_result();
+
+        // 5. ¿El correo existe en la base de datos?
+        if ($resultado->num_rows > 0) {
+            $usuario = $resultado->fetch_assoc();
+
+            // 6. VERIFICAR LA CONTRASEÑA ENCRIPTADA
+            if (password_verify($password, $usuario['password'])) {
+                
+                // 🎉 ¡LOGIN CORRECTO!
+                // Guardamos los datos en la memoria de la sesión
+                $_SESSION['id_usuario'] = $usuario['id_usuario'];
+                $_SESSION['nombre']     = $usuario['nombre'];
+
+                $nombre_usuario = $usuario['nombre'];
+                $login_exitoso  = true;
+                $registro_exitoso=true;
+
+            } else {
+                // Contraseña incorrecta
+                $mensaje_error = "La contraseña ingresada es incorrecta.";
+            }
+
+        } else {
+            // El correo no está registrado
+            $mensaje_error = "No existe ninguna cuenta registrada con este correo.";
+        }
+
+        // Cerramos la consulta preparada
+        $stmt->close();
+
+    } else {
+        $mensaje_error = "Por favor llena todos los campos.";
+    }
+
+    if($login_exitoso){
+    echo "
+     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Bienvenido, htmlspecialchars($nombre_usuario)',
+                text: 'Accediendo a Tacos Andablo 🌮',
+                timer: 2000,
+                timerProgressBar: true,
+                showConfirmButton: false,
+                allowOutsideClick: false
+            }).then(() => {
+                // Redirige al menú principal:
+                window.location.href = '../html/index.html';
+            });
+            });
+        </script>
+        
+    ";
+}
+
+
+    
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -44,8 +132,8 @@
                     <div class="input-container">
                         <input 
                             type="email" 
-                            id="email" 
-                            name="email" 
+                            id="correo" 
+                            name="correo" 
                             class="form-input" 
                             placeholder="Ingresa tu correo" 
                             required 
@@ -79,7 +167,7 @@
 
                 <!-- Enlace inferior -->
                 <p class="login-footer-text">
-                    ¿Eres nuevo aquí? <a href="register.html" id="link-register">Crear una cuenta</a>
+                    ¿Eres nuevo aquí? <a href="register.php" id="link-register">Crear una cuenta</a>
                 </p>
 
             </form>
@@ -88,6 +176,7 @@
     </div>
 
     <!-- Script opcional y súper básico de 6 líneas para alternar el ojito de la contraseña -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../js/session.js"></script>
 </body>
 </html>

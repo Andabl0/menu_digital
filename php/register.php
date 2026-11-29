@@ -1,3 +1,53 @@
+<?php
+//Conexion con el archivo connect.php
+require_once 'connect.php';
+
+if (isset($_POST['btn_register'])){
+$nombre = trim($_POST['nombre']);
+$apellido_paterno = trim($_POST['apellido_paterno']);
+$apellido_materno = trim($_POST['apellido_materno']);
+$correo = trim($_POST['correo']);
+$telefono = trim($_POST['telefono']);
+$password = ($_POST['password']);
+//Contraseña hash
+$password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+//Insertar el primer usuario 
+
+$sql = "INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, correo, telefono, password) 
+        VALUES ('$nombre', '$apellido_paterno', '$apellido_materno', '$correo', '$telefono', '$password_hash')";
+
+if ($conn->query($sql) === TRUE) {
+    //CORRE CON EXITO
+    $registro_exitoso = true;
+} else {
+    echo "Error: " . $conn->error;
+}
+if($registro_exitoso){
+     echo "
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Registrado correctamente!',
+                text: 'Bienvenido a la familia de Tacos Andablo 🌮',
+                timer: 2500,
+                timerProgressBar: true,
+                showConfirmButton: false,
+                allowOutsideClick: false
+            }).then(() => {
+                window.location.href = 'login.php';
+            });
+        });
+    </script>
+    ";
+}
+}
+
+?>
+    
+
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,28 +89,60 @@
             <!-- Formulario listo para procesar en PHP -->
             <form id="form-register" method="POST" action="register.php">
                 
-                <!-- 1. Campo de Nombre Completo -->
+                <!-- 1. Campo de Nombre(s) -->
                 <div class="form-group">
                     <div class="input-container">
                         <input 
                             type="text" 
-                            id="name" 
-                            name="name" 
+                            id="nombre" 
+                            name="nombre" 
                             class="form-input" 
-                            placeholder="Nombre completo" 
+                            placeholder="Nombre(s)" 
                             required 
-                            autocomplete="name"
+                            autocomplete="given-name"
                         >
                     </div>
                 </div>
 
-                <!-- 2. Campo de Correo Electrónico -->
+                <!-- 2. Apellidos en dos columnas -->
+                <div class="form-row-names">
+                    <!-- Apellido Paterno -->
+                    <div class="form-group form-col">
+                        <div class="input-container">
+                            <input 
+                                type="text" 
+                                id="apellido_paterno" 
+                                name="apellido_paterno" 
+                                class="form-input" 
+                                placeholder="Apellido Paterno" 
+                                required 
+                                autocomplete="family-name"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Apellido Materno -->
+                    <div class="form-group form-col">
+                        <div class="input-container">
+                            <input 
+                                type="text" 
+                                id="apellido_materno" 
+                                name="apellido_materno" 
+                                class="form-input" 
+                                placeholder="Apellido Materno" 
+                                autocomplete="additional-name"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Campo de Correo Electrónico -->
                 <div class="form-group">
                     <div class="input-container">
                         <input 
                             type="email" 
-                            id="email" 
-                            name="email" 
+                            id="correo" 
+                            name="correo" 
                             class="form-input" 
                             placeholder="Ingresa tu correo" 
                             required 
@@ -69,7 +151,25 @@
                     </div>
                 </div>
 
-                <!-- 3. Campo de Contraseña -->
+                <!-- 4. Campo de Teléfono -->
+                <div class="form-group">
+                    <div class="input-container">
+                        <input 
+                            type="tel" 
+                            id="telefono" 
+                            name="telefono" 
+                            class="form-input" 
+                            placeholder="Teléfono celular (10 dígitos)" 
+                            maxlength="10" 
+                            pattern="[0-9]{10}" 
+                            title="Ingresa un número telefónico válido de 10 dígitos" 
+                            required 
+                            autocomplete="tel"
+                        >
+                    </div>
+                </div>
+
+                <!-- 5. Campo de Contraseña -->
                 <div class="form-group">
                     <div class="input-container">
                         <input 
@@ -87,12 +187,12 @@
                     </div>
                 </div>
 
-                <!-- 4. Campo de Confirmar Contraseña -->
+                <!-- 5. Campo de Confirmar Contraseña -->
                 <div class="form-group">
                     <div class="input-container">
                         <input 
                             type="password" 
-                            id="confirm-password" 
+                            id="confirm_password" 
                             name="confirm_password" 
                             class="form-input input-with-icon" 
                             placeholder="Confirmar contraseña" 
@@ -112,34 +212,16 @@
 
                 <!-- Enlace inferior para regresar al Login -->
                 <p class="login-footer-text">
-                    ¿Ya tienes una cuenta? <a href="login.html" id="link-login">Iniciar Sesión</a>
+                    ¿Ya tienes una cuenta? <a href="login.php" id="link-login">Iniciar Sesión</a>
                 </p>
 
             </form>
         </div>
 
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/session.js"></script>
 
-    <!-- Script básico para alternar los ojitos de ambas contraseñas -->
-    <script>
-        function configurarOjito(btnId, inputId, iconId) {
-            const btn = document.querySelector(btnId);
-            const input = document.querySelector(inputId);
-            const icon = document.querySelector(iconId);
 
-            if (btn && input && icon) {
-                btn.addEventListener('click', () => {
-                    const esPassword = input.getAttribute('type') === 'password';
-                    input.setAttribute('type', esPassword ? 'text' : 'password');
-                    icon.classList.toggle('fa-eye');
-                    icon.classList.toggle('fa-eye-slash');
-                });
-            }
-        }
-
-        // Activamos los ojitos para ambos campos
-        configurarOjito('#btn-toggle-password', '#password', '#eye-icon');
-        configurarOjito('#btn-toggle-confirm', '#confirm-password', '#eye-icon-confirm');
-    </script>
 </body>
 </html>

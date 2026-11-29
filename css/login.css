@@ -1,5 +1,5 @@
 /* ==========================================================
-   ESTILOS EXCLUSIVOS PARA LOGIN · TACOS ANDABLO
+   ESTILOS EXCLUSIVOS PARA LOGIN Y REGISTRO · TACOS ANDABLO
    ========================================================== */
 
 :root {
@@ -137,6 +137,16 @@ body {
 /* Campos de entrada */
 .form-group {
   margin-bottom: 1.2rem;
+}
+
+/* Fila para los dos apellidos lado a lado */
+.form-row-names {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.form-col {
+  flex: 1;
 }
 
 .input-container {
