@@ -64,7 +64,7 @@ if (isset($_POST['btn_login'])) {
         document.addEventListener('DOMContentLoaded', function() {
             Swal.fire({
                 icon: 'success',
-                title: '¡Bienvenido, htmlspecialchars($nombre_usuario)',
+                title: '¡Bienvenido, $nombre_usuario!',
                 text: 'Accediendo a Tacos Andablo 🌮',
                 timer: 2000,
                 timerProgressBar: true,

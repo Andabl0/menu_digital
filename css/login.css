@@ -249,3 +249,49 @@ body {
   color: var(--color-naranja);
   text-decoration: underline;
 }
+
+/* Transición suave para cambio de tema */
+body, .login-card, .login-form-side, .form-input, .login-form-title {
+  transition: background-color 0.45s ease-in-out, color 0.45s ease-in-out, border-color 0.45s ease-in-out;
+}
+
+/* Modo oscuro en Login y Registro */
+body.dark-mode {
+  --color-fondo: #1A1412;
+  --color-texto: #F7EFE9;
+  --color-blanco: #281F1C;
+  --color-borde: #473731;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+body.dark-mode .login-card {
+  background-color: var(--color-blanco);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .login-form-side {
+  background-color: var(--color-blanco);
+}
+
+body.dark-mode .login-form-title {
+  color: var(--color-texto);
+}
+
+body.dark-mode .form-input {
+  background-color: #1a1310;
+  color: #f7efe9;
+  border-color: #473731;
+}
+
+body.dark-mode .form-input:focus {
+  background-color: #1a1310;
+  color: #ffffff;
+  border-color: var(--color-mostaza);
+}
+
+body.dark-mode .input-icon,
+body.dark-mode .btn-toggle-password {
+  color: #bfaea5;
+}
+

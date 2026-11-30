@@ -1,3 +1,8 @@
+// Aplicar modo oscuro si está guardado en localStorage
+if (localStorage.getItem('andablo_theme') === 'dark') {
+  document.body.classList.add('dark-mode');
+}
+
 const formRegister = document.getElementById("form-register");
 
 //Variable para email
@@ -47,20 +52,22 @@ function sonContrasenasIguales() {
   return password.value !== "" && password.value === confirmPassword.value;
 }
 
-formRegister.addEventListener("submit", (event) => {
-  if (!sonContrasenasIguales()) {
-    event.preventDefault(); // 1. Detiene el envío a PHP
+if (formRegister) {
+  formRegister.addEventListener("submit", (event) => {
+    if (!sonContrasenasIguales()) {
+      event.preventDefault(); // 1. Detiene el envío a PHP
 
-    // 2. Aquí va el SweetAlert2 interactivo
-    Swal.fire({
-      icon: 'error',
-      title: '¡Ups! Contraseñas distintas',
-      text: 'Las contraseñas no coinciden o dejaste el campo vacío.',
-      confirmButtonColor: '#C8281E', // Rojo oficial de Tacos Andablo
-      confirmButtonText: 'Revisar'
-    });
+      // 2. Aquí va el SweetAlert2 interactivo
+      Swal.fire({
+        icon: 'error',
+        title: '¡Ups! Contraseñas distintas',
+        text: 'Las contraseñas no coinciden o dejaste el campo vacío.',
+        confirmButtonColor: '#C8281E', // Rojo oficial de Tacos Andablo
+        confirmButtonText: 'Revisar'
+      });
 
-  } else {
-    console.log("Contraseñas válidas, enviando a PHP...");
-  }
-});
+    } else {
+      console.log("Contraseñas válidas, enviando a PHP...");
+    }
+  });
+}

@@ -1,4 +1,70 @@
+// ==========================================================================
+// MODO OSCURO GLOBAL (ACCESIBILIDAD) CON ANIMACIÓN SUAVE
+// ==========================================================================
+function aplicarTemaInicial() {
+  const temaGuardado = localStorage.getItem('andablo_theme');
+  if (temaGuardado === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+}
+
+// Aplicar de inmediato al cargar el DOM
+if (document.body) {
+  aplicarTemaInicial();
+} else {
+  document.addEventListener('DOMContentLoaded', aplicarTemaInicial);
+}
+
+// Función global para alternar el tema
+function alternarModoOscuro(forzarEstado = null) {
+  let esOscuro;
+  if (forzarEstado !== null) {
+    esOscuro = Boolean(forzarEstado);
+    document.body.classList.toggle('dark-mode', esOscuro);
+  } else {
+    esOscuro = document.body.classList.toggle('dark-mode');
+  }
+  
+  const nuevoTema = esOscuro ? 'dark' : 'light';
+  localStorage.setItem('andablo_theme', nuevoTema);
+  actualizarIconosTema(esOscuro);
+}
+
+// Hacerla accesible en ventana global
+window.alternarModoOscuro = alternarModoOscuro;
+
+// Sincronizar los iconos y switches en la pantalla
+function actualizarIconosTema(esOscuro) {
+  // 1. Switch en Perfil (si existe en la página)
+  const switchTema = document.getElementById('switchTema');
+  if (switchTema && switchTema.checked !== esOscuro) {
+    switchTema.checked = esOscuro;
+  }
+  
+  const themeIconPerfil = document.getElementById('theme-icon');
+  if (themeIconPerfil) {
+    themeIconPerfil.className = esOscuro
+      ? 'fa-solid fa-moon text-warning fs-5'
+      : 'fa-solid fa-circle-half-stroke text-danger fs-5';
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Inicializar estado de los iconos
+  const estaEnOscuro = document.body.classList.contains('dark-mode');
+  actualizarIconosTema(estaEnOscuro);
+
+  // Escuchar switch en página de perfil si existe
+  const switchTema = document.getElementById('switchTema');
+  if (switchTema) {
+    switchTema.addEventListener('change', () => {
+      alternarModoOscuro(switchTema.checked);
+    });
+  }
+
+  // ==========================================
+  // PEDIDOS (LocalStorage y Formulario)
+  // ==========================================
   const formulario = document.querySelector('#form-pedido');
   const contenedorResumen = document.querySelector('#resumen-pedido');
 

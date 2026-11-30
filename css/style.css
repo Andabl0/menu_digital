@@ -15,6 +15,24 @@ body {
   flex-direction: column;
 }
 
+/* Transición relajada y suave para el cambio de tema y elementos */
+body,
+.card-taco,
+.card-perfil,
+.form-control,
+.form-select,
+.input-group-text,
+.navbar-custom,
+footer,
+h1, h2, h3, h4, h5, h6,
+.display-4, .display-5,
+.lead, p, article, section {
+  transition: background-color 0.45s ease-in-out,
+              color 0.45s ease-in-out,
+              border-color 0.45s ease-in-out,
+              box-shadow 0.45s ease-in-out;
+}
+
 .navbar-custom {
   background-color: var(--color-rojo);
 }
@@ -139,4 +157,143 @@ main {
   box-shadow: 0 6px 16px rgba(37, 211, 102, 0.45); 
   color: #FFFFFF;
 }
+
+/* ==========================================================================
+   MODO OSCURO (ACCESIBILIDAD) - FLEXBOX & VARIABLES CSS
+   ========================================================================== */
+body.dark-mode {
+  --color-fondo: #1A1412;
+  --color-texto: #F7EFE9;
+  --color-blanco: #281F1C;
+  --color-borde: #473731;
+  background-color: var(--color-fondo) !important;
+  color: var(--color-texto) !important;
+}
+
+/* Forzar contraste en textos y encabezados para vencer Bootstrap */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode .display-4,
+body.dark-mode .display-5,
+body.dark-mode .lead,
+body.dark-mode p,
+body.dark-mode label,
+body.dark-mode strong {
+  color: var(--color-texto) !important;
+}
+
+body.dark-mode .card-taco {
+  background-color: var(--color-blanco) !important;
+  border-color: var(--color-borde) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .card-taco h3 {
+  color: var(--color-mostaza) !important;
+}
+
+body.dark-mode .card-taco p {
+  color: #D6C7BE !important;
+}
+
+body.dark-mode .card-perfil {
+  background-color: var(--color-blanco) !important;
+  color: var(--color-texto) !important;
+  border-color: var(--color-borde) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .form-control {
+  background-color: #1a1310 !important;
+  color: #f7efe9 !important;
+  border-color: #473731 !important;
+}
+
+body.dark-mode .form-control:focus {
+  background-color: #1a1310 !important;
+  color: #ffffff !important;
+  border-color: var(--color-mostaza) !important;
+  box-shadow: 0 0 0 0.25rem rgba(242, 183, 5, 0.25) !important;
+}
+
+body.dark-mode .form-control:disabled,
+body.dark-mode .form-control[readonly] {
+  background-color: #2e2420 !important;
+  color: #a89a93 !important;
+  border-color: #3b2e29 !important;
+}
+
+body.dark-mode .text-muted {
+  color: #bfaea5 !important;
+}
+
+body.dark-mode .text-secondary {
+  color: var(--color-mostaza) !important;
+}
+
+body.dark-mode .bg-light {
+  background-color: #211916 !important;
+}
+
+body.dark-mode .input-group-text {
+  background-color: #2e2420 !important;
+  color: #f7efe9 !important;
+  border-color: #473731 !important;
+}
+
+body.dark-mode .form-select {
+  background-color: #1a1310 !important;
+  color: #f7efe9 !important;
+  border-color: #473731 !important;
+}
+
+body.dark-mode .btn-outline-secondary {
+  color: #f7efe9 !important;
+  border-color: #6c5a52 !important;
+}
+
+body.dark-mode .btn-outline-secondary:hover {
+  background-color: #473731 !important;
+  color: #ffffff !important;
+}
+
+/* Tarjeta y elementos de Perfil */
+.card-perfil {
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-borde);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.avatar-perfil {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-rojo), var(--color-mostaza));
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(200, 40, 30, 0.3);
+  margin: 0 auto;
+}
+
+.theme-switch-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background-color: rgba(242, 183, 5, 0.15);
+  border-radius: 12px;
+  border: 1px solid var(--color-borde);
+}
+
+
 
