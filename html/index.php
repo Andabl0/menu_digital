@@ -1,3 +1,11 @@
+<?php
+// 1. Iniciamos o retomamos la sesión existente
+session_start();
+
+// 2. Revisamos si hay un usuario logueado en la memoria del servidor
+$esta_logueado  = isset($_SESSION['id_usuario']);
+$nombre_usuario = $_SESSION['nombre'] ?? '';
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -36,14 +44,47 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="menuPrincipal">
-                    <ul class="navbar-nav ms-auto gap-2">
-                        <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
-                        <li class="nav-item"><a class="nav-link" href="promociones.html">Promociones</a></li>
-                        <li class="nav-item"><a class="nav-link" href="pedidos.html">Pedidos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-                        <li class="nav-item"><a class="nav-link" href="../php/perfil.php"><i class="fa-solid fa-user me-1"></i> Mi Perfil</a></li>
-                    </ul>
+                  <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.php">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
+                    <li class="nav-item"><a class="nav-link" href="promociones.html">Promociones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pedidos.html">Pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+
+    <?php if ($esta_logueado): ?>
+        <!-- ==============================================
+             OPCIÓN A: USUARIO LOGUEADO (¡Hola, Irving!)
+             ============================================== -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-warning fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa-solid fa-user me-1"></i> ¡Hola, <?= htmlspecialchars($nombre_usuario) ?>!
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-2">
+                <li>
+                    <a class="dropdown-item py-2" href="../php/perfil.php">
+                        <i class="fa-solid fa-id-badge me-2 text-danger"></i>Mi Perfil
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item py-2 text-danger fw-bold" href="../php/logout.php">
+                        <i class="fa-solid fa-right-from-bracket me-2"></i>Cerrar Sesión
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+    <?php else: ?>
+        <!-- ==============================================
+             OPCIÓN B: VISITANTE (Sin sesión)
+             ============================================== -->
+        <li class="nav-item">
+            <a class="nav-link btn-crunch px-3 py-1 text-white ms-lg-2" href="../php/login.php">
+                <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar Sesión
+            </a>
+        </li>
+    <?php endif; ?>
+</ul>
                 </div>
             </div>
         </nav>

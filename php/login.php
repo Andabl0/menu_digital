@@ -72,7 +72,7 @@ if (isset($_POST['btn_login'])) {
                 allowOutsideClick: false
             }).then(() => {
                 // Redirige al menú principal:
-                window.location.href = '../html/index.html';
+                window.location.href = '../html/index.php';
             });
             });
         </script>
@@ -168,6 +168,10 @@ if (isset($_POST['btn_login'])) {
                 <!-- Enlace inferior -->
                 <p class="login-footer-text">
                     ¿Eres nuevo aquí? <a href="register.php" id="link-register">Crear una cuenta</a>
+                </p>
+
+                 <p class="login-footer-text">
+                    <a href="../html/index.php" id="link-register">Continuar como visitante</a>
                 </p>
 
             </form>

@@ -26,7 +26,7 @@
                 </button>
                 <div class="collapse navbar-collapse" id="menuPrincipal">
                     <ul class="navbar-nav ms-auto gap-2">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.php">Inicio</a></li>
                         <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
                         <li class="nav-item"><a class="nav-link" href="promociones.html">Promociones</a></li>
                         <li class="nav-item"><a class="nav-link active" href="pedidos.html">Pedidos</a></li>
@@ -49,19 +49,19 @@
                     <form id="form-pedido" novalidate>
                         <div class="mb-3">
                             <label for="nombre" class="form-label fw-bold">Nombre completo *</label>
-                            <input type="text" class="form-control" id="nombre" placeholder="Ej. Juan Pérez" required>
+                            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
                             <div class="invalid-feedback">Por favor escribe tu nombre.</div>
                         </div>
 
                         <div class="row">
                             <div class="col-12 col-md-6 mb-3">
                                 <label for="telefono" class="form-label fw-bold">Teléfono celular *</label>
-                                <input type="tel" class="form-control" id="telefono" placeholder="10 dígitos" required>
+                                <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="10 dígitos" required maxlength="15">
                             </div>
 
                             <div class="col-12 col-md-6 mb-3">
                                 <label for="tipo-entrega" class="form-label fw-bold">Tipo de servicio</label>
-                                <select class="form-select" id="tipo-entrega">
+                                <select class="form-select" id="tipo-entrega" name="tipo_entrega">
                                     <option value="recoger">Pasar a recoger</option>
                                     <option value="domicilio">Servicio a domicilio</option>
                                 </select>
@@ -70,27 +70,29 @@
 
                         <div class="row">
                             <div class="col-12 col-md-8 mb-3">
-                                <label for="taco" class="form-label fw-bold">Elige tu especialidad *</label>
-                                <select class="form-select" id="taco" required>
+                                <label for="taco" class="form-label fw-bold">Elige tu platillo *</label>
+                                <select class="form-select" id="taco" name="id_producto" required>
                                     <option value="" selected disabled>Selecciona una opción...</option>
-                                    <option value="Tacos al Pastor">Tacos al Pastor</option>
-                                    <option value="Tacos de Bistec">Tacos de Bistec</option>
-                                    <option value="Tacos de Suadero">Tacos de Suadero</option>
-                                    <option value="Tacos de Longaniza">Tacos de Longaniza</option>
-                                    <option value="Combo Taquiza Familiar">Combo Taquiza Familiar</option>
+                                    <option value="1">Tacos al Pastor ($18.00 c/u)</option>
+                                    <option value="2">Tacos de Suadero ($20.00 c/u)</option>
+                                    <option value="3">Tacos de Bistec ($22.00 c/u)</option>
+                                    <option value="4">Tacos de Longaniza ($18.00 c/u)</option>
+                                    <option value="5">Combo Taquiza Familiar ($120.00)</option>
+                                    <option value="6">Refresco de Vidrio ($25.00)</option>
+                                    <option value="7">Agua Fresca del Día ($20.00)</option>
                                 </select>
                             </div>
 
                             <div class="col-12 col-md-4 mb-3">
-                                <label for="cantidad" class="form-label fw-bold">Órdenes *</label>
-                                <input type="number" class="form-control" id="cantidad" min="1" max="20" value="1"
+                                <label for="cantidad" class="form-label fw-bold">Cantidad / Órdenes *</label>
+                                <input type="number" class="form-control" id="cantidad" name="cantidad" min="1" max="20" value="1"
                                     required>
                             </div>
                         </div>
 
                         <div class="mb-4">
                             <label for="notas" class="form-label fw-bold">Instrucciones o salsa (Opcional)</label>
-                            <textarea class="form-control" id="notas" rows="3"
+                            <textarea class="form-control" id="notas" name="notas" rows="3"
                                 placeholder="Ej. Con mucha piña, salsa verde aparte y limones extra."></textarea>
                         </div>
 
