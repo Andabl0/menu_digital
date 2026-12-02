@@ -24,7 +24,7 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="../css/style.css?v=2.1">
+    <link rel="stylesheet" href="../css/style.css?v=2.2">
 </head>
 
 <body>
@@ -47,10 +47,10 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
                 <div class="collapse navbar-collapse" id="menuPrincipal">
                   <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
                     <li class="nav-item"><a class="nav-link active" href="index.php">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
-                    <li class="nav-item"><a class="nav-link" href="promociones.html">Promociones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.php">Menú</a></li>
+                    <li class="nav-item"><a class="nav-link" href="promociones.php">Promociones</a></li>
                     <li class="nav-item"><a class="nav-link" href="pedidos.php">Pedidos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.php">Nosotros</a></li>
 
     <?php if ($esta_logueado): ?>
         <!-- ==============================================
@@ -105,7 +105,7 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
                 <p class="lead mt-3">Los mejores tacos de pastor, bistec, suadero y longaniza preparados al momento con
                     tortillas calientitas y salsa de la casa.</p>
                 <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="menu.html" class="btn btn-crunch"><i class="fa-solid fa-utensils me-2"></i>Ver el menú</a>
+                    <a href="menu.php" class="btn btn-crunch"><i class="fa-solid fa-utensils me-2"></i>Ver el menú</a>
                     <a href="pedidos.php" class="btn btn-crunch-amarillo"><i
                             class="fa-solid fa-motorcycle me-2"></i>Hacer pedido</a>
                 </div>

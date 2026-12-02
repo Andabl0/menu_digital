@@ -37,7 +37,7 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css?v=2.1">
+    <link rel="stylesheet" href="../css/style.css?v=2.2">
 </head>
 
 <body>
@@ -56,10 +56,10 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
                 <div class="collapse navbar-collapse" id="menuPrincipal">
                     <ul class="navbar-nav ms-auto gap-2">
                         <li class="nav-item"><a class="nav-link" href="index.php">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
-                        <li class="nav-item"><a class="nav-link" href="promociones.html">Promociones</a></li>
+                        <li class="nav-item"><a class="nav-link" href="menu.php">Menú</a></li>
+                        <li class="nav-item"><a class="nav-link" href="promociones.php">Promociones</a></li>
                         <li class="nav-item"><a class="nav-link active" href="pedidos.php">Pedidos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="nosotros.php">Nosotros</a></li>
                         <li class="nav-item">
                             <a class="nav-link" href="../php/perfil.php">
                                 <?php if (!empty($foto_usuario)): ?>

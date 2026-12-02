@@ -224,7 +224,7 @@ $_SESSION['foto_perfil'] = $foto_perfil_actual;
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Estilos de Tacos Andablo -->
-    <link rel="stylesheet" href="../css/style.css?v=2.1">
+    <link rel="stylesheet" href="../css/style.css?v=2.2">
 </head>
 
 <body>
@@ -247,10 +247,10 @@ $_SESSION['foto_perfil'] = $foto_perfil_actual;
                 <div class="collapse navbar-collapse" id="menuPrincipal">
                     <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
                         <li class="nav-item"><a class="nav-link" href="../html/index.php">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="../html/menu.html">Menú</a></li>
-                        <li class="nav-item"><a class="nav-link" href="../html/promociones.html">Promociones</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../html/menu.php">Menú</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../html/promociones.php">Promociones</a></li>
                         <li class="nav-item"><a class="nav-link" href="../html/pedidos.php">Pedidos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="../html/nosotros.html">Nosotros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../html/nosotros.php">Nosotros</a></li>
                         <li class="nav-item">
                             <a class="nav-link active" href="perfil.php">
                                 <?php if (!empty($foto_perfil_actual)): ?>
