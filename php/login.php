@@ -20,7 +20,7 @@ if (isset($_POST['btn_login'])) {
     if (!empty($correo) && !empty($password)) {
 
         // 4. CONSULTA PREPARADA CON EL '?' (Ciberseguridad contra Inyección SQL)
-        $stmt = $conn->prepare("SELECT id_usuario, nombre, password FROM usuarios WHERE correo = ?");
+        $stmt = $conn->prepare("SELECT id_usuario, nombre, password, foto_perfil FROM usuarios WHERE correo = ?");
         $stmt->bind_param("s", $correo); // "s" = string (texto)
         $stmt->execute();
         $resultado = $stmt->get_result();
@@ -34,12 +34,12 @@ if (isset($_POST['btn_login'])) {
                 
                 // 🎉 ¡LOGIN CORRECTO!
                 // Guardamos los datos en la memoria de la sesión
-                $_SESSION['id_usuario'] = $usuario['id_usuario'];
-                $_SESSION['nombre']     = $usuario['nombre'];
+                $_SESSION['id_usuario']  = $usuario['id_usuario'];
+                $_SESSION['nombre']      = $usuario['nombre'];
+                $_SESSION['foto_perfil'] = $usuario['foto_perfil'] ?? null;
 
                 $nombre_usuario = $usuario['nombre'];
                 $login_exitoso  = true;
-                $registro_exitoso=true;
 
             } else {
                 // Contraseña incorrecta
@@ -136,6 +136,7 @@ if (isset($_POST['btn_login'])) {
                             name="correo" 
                             class="form-input" 
                             placeholder="Ingresa tu correo" 
+                            value="<?= htmlspecialchars($_POST['correo'] ?? '') ?>"
                             required 
                             autocomplete="email"
                         >
@@ -182,5 +183,19 @@ if (isset($_POST['btn_login'])) {
     <!-- Script opcional y súper básico de 6 líneas para alternar el ojito de la contraseña -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../js/session.js"></script>
+
+    <?php if (!empty($mensaje_error)): ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'No se pudo iniciar sesión',
+                text: <?= json_encode($mensaje_error) ?>,
+                confirmButtonColor: '#C8281E',
+                confirmButtonText: 'Intentar de nuevo'
+            });
+        });
+    </script>
+    <?php endif; ?>
 </body>
 </html>
