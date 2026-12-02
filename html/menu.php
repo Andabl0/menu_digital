@@ -17,9 +17,9 @@ try {
 
     foreach ($todos as $prod) {
         $cat = strtolower($prod['categoria'] ?? 'taco');
-        if ($cat === 'bebida') {
+        if (str_contains($cat, 'bebida')) {
             $bebidas[] = $prod;
-        } elseif ($cat !== 'combo') {
+        } elseif (!str_contains($cat, 'combo')) {
             $tacos[] = $prod;
         }
     }

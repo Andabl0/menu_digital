@@ -10,8 +10,7 @@ $rol_usuario    = $_SESSION['rol'] ?? 'cliente';
 // Consultar combos/promociones disponibles con PDO + try-catch
 $combos = [];
 try {
-    $stmt = $pdo->prepare("SELECT * FROM productos WHERE categoria = ? AND disponible = 1 ORDER BY id_producto ASC");
-    $stmt->execute(['combo']);
+    $stmt = $pdo->query("SELECT * FROM productos WHERE LOWER(categoria) LIKE '%combo%' AND disponible = 1 ORDER BY id_producto ASC");
     $combos = $stmt->fetchAll();
 } catch (PDOException $e) {
     $combos = [];

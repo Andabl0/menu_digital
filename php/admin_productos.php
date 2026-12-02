@@ -234,10 +234,10 @@ try {
                         <div class="col-6">
                             <label for="categoria" class="form-label fw-bold small">Categoría</label>
                             <select class="form-select" id="categoria" name="categoria">
-                                <?php $catActual = $producto_editar['categoria'] ?? 'taco'; ?>
-                                <option value="taco" <?= $catActual === 'taco' ? 'selected' : '' ?>>Taco</option>
-                                <option value="combo" <?= $catActual === 'combo' ? 'selected' : '' ?>>Combo</option>
-                                <option value="bebida" <?= $catActual === 'bebida' ? 'selected' : '' ?>>Bebida</option>
+                                <?php $catActual = strtolower($producto_editar['categoria'] ?? 'taco'); ?>
+                                <option value="taco" <?= (!str_contains($catActual, 'combo') && !str_contains($catActual, 'bebida')) ? 'selected' : '' ?>>Taco</option>
+                                <option value="combo" <?= str_contains($catActual, 'combo') ? 'selected' : '' ?>>Combo</option>
+                                <option value="bebida" <?= str_contains($catActual, 'bebida') ? 'selected' : '' ?>>Bebida</option>
                             </select>
                         </div>
                     </div>
