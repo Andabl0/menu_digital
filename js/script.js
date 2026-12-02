@@ -484,10 +484,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
-});
-
-
-//Admin
 
   // Panel Admin: Summernote, alertas y confirmacion de borrado
   const editorSummernote = document.getElementById('summernote');
@@ -532,3 +528,4 @@ document.addEventListener('DOMContentLoaded', () => {
       confirmButtonColor: '#C8281E'
     });
   }
+});
