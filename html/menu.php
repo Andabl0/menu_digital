@@ -1,9 +1,32 @@
 <?php
 session_start();
+require_once '../php/connect.php';
+
 $esta_logueado  = isset($_SESSION['id_usuario']);
 $nombre_usuario = $_SESSION['nombre'] ?? '';
 $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
 $rol_usuario    = $_SESSION['rol'] ?? 'cliente';
+
+// Consultar tacos y bebidas disponibles desde MySQL usando PDO + try-catch
+$tacos   = [];
+$bebidas = [];
+
+try {
+    $stmt = $pdo->query("SELECT * FROM productos WHERE disponible = 1 ORDER BY id_producto ASC");
+    $todos = $stmt->fetchAll();
+
+    foreach ($todos as $prod) {
+        $cat = strtolower($prod['categoria'] ?? 'taco');
+        if ($cat === 'bebida') {
+            $bebidas[] = $prod;
+        } elseif ($cat !== 'combo') {
+            $tacos[] = $prod;
+        }
+    }
+} catch (PDOException $e) {
+    $tacos   = [];
+    $bebidas = [];
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -94,57 +117,70 @@ $rol_usuario    = $_SESSION['rol'] ?? 'cliente';
     <!-- Menu de Tacos -->
     <section class="mb-5">
       <h2 class="border-bottom border-danger pb-2 mb-4"><i
-          class="fa-solid fa-fire-burner me-2 text-danger"></i>Especialidades en Taco</h2>
+          class="fa-solid fa-fire-burner me-2 text-danger"></i>Especialidades en Taco (<?= count($tacos) ?>)</h2>
       <div class="row g-4">
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card-taco p-3 h-100">
-            <img src="../img/tacopastor.png" alt="Orden de tacos al pastor" class="rounded mb-2">
-            <h4>Al Pastor Especial</h4>
-            <p>Con piña miel, cebolla desflemada y cilantro criollo.</p>
-            <p class="fw-bold text-danger">$18.00 MXN</p>
-          </article>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card-taco p-3 h-100">
-            <img src="../img/taco2.png" alt="Tacos de bistec de res" class="rounded mb-2">
-            <h4>Bistec Encebollado</h4>
-            <p>Carne magra a la plancha con cebolla caramelizada.</p>
-            <p class="fw-bold text-danger">$22.00 MXN</p>
-          </article>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card-taco p-3 h-100">
-            <img src="../img/taco4.png" alt="Taco de longaniza roja" class="rounded mb-2">
-            <h4>Longaniza Artesanal</h4>
-            <p>Longaniza de pueblo con nopales asados y queso fresco.</p>
-            <p class="fw-bold text-danger">$20.00 MXN</p>
-          </article>
-        </div>
+        <?php if (empty($tacos)): ?>
+          <div class="col-12">
+            <div class="alert alert-warning text-center">Por el momento no hay tacos disponibles en el menú.</div>
+          </div>
+        <?php else: ?>
+          <?php foreach ($tacos as $t):
+            $imgTaco = !empty($t['imagen']) ? "../" . $t['imagen'] : "../img/tacopastor.png";
+          ?>
+            <div class="col-12 col-md-6 col-lg-4">
+              <article class="card-taco p-3 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <img src="<?= htmlspecialchars($imgTaco) ?>" alt="<?= htmlspecialchars($t['nombre']) ?>" class="rounded mb-2">
+                  <h4><?= htmlspecialchars($t['nombre']) ?></h4>
+                  <div class="mb-2"><?= $t['descripcion'] ?></div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                  <span class="fw-bold text-danger fs-5 mb-0">$<?= number_format((float)$t['precio'], 2) ?> MXN</span>
+                  <?php if (!empty($t['archivo_pdf'])): ?>
+                    <a href="../<?= htmlspecialchars($t['archivo_pdf']) ?>" target="_blank" class="btn btn-sm btn-outline-danger">
+                      <i class="fa-solid fa-file-pdf me-1"></i>Ver Ficha
+                    </a>
+                  <?php endif; ?>
+                </div>
+              </article>
+            </div>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </div>
     </section>
 
     <!-- Sección Bebidas y Acompañamientos -->
     <section class="mb-5">
       <h2 class="border-bottom border-danger pb-2 mb-4"><i class="fa-solid fa-glass-water me-2 text-danger"></i>Bebidas
-        y Complementos</h2>
+        y Complementos (<?= count($bebidas) ?>)</h2>
       <div class="row g-4">
-        <div class="col-12 col-md-6">
-          <article class="card-taco p-3">
-            <img src="../img/bebida2.png" alt="Bebida fresca" class="rounded mb-2">
-            <h4>Aguas Frescas Naturales (1 Litro)</h4>
-            <p>Horchata artesanal, Jamaica recién hecha o Limón con chía.</p>
-            <span class="badge bg-warning text-dark fs-6">$35.00 MXN</span>
-          </article>
-        </div>
-        <div class="col-12 col-md-6">
-          <article class="card-taco p-3">
-            <img src="../img/botellas-de-refresco-vidrio-159484579.webp" alt="Botellas de Refresco"
-              class="rounded mb-2">
-            <h4>Refresco de Vidrio (Variedad)</h4>
-            <p>Coca Cola, Sidral Mundet, Jarritos y Boing bien fríos.</p>
-            <span class="badge bg-warning text-dark fs-6">$25.00 MXN</span>
-          </article>
-        </div>
+        <?php if (empty($bebidas)): ?>
+          <div class="col-12">
+            <div class="alert alert-warning text-center">Por el momento no hay bebidas disponibles.</div>
+          </div>
+        <?php else: ?>
+          <?php foreach ($bebidas as $b):
+            $imgBebida = !empty($b['imagen']) ? "../" . $b['imagen'] : "../img/bebida2.png";
+          ?>
+            <div class="col-12 col-md-6">
+              <article class="card-taco p-3 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <img src="<?= htmlspecialchars($imgBebida) ?>" alt="<?= htmlspecialchars($b['nombre']) ?>" class="rounded mb-2">
+                  <h4><?= htmlspecialchars($b['nombre']) ?></h4>
+                  <div class="mb-2"><?= $b['descripcion'] ?></div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                  <span class="badge bg-warning text-dark fs-6">$<?= number_format((float)$b['precio'], 2) ?> MXN</span>
+                  <?php if (!empty($b['archivo_pdf'])): ?>
+                    <a href="../<?= htmlspecialchars($b['archivo_pdf']) ?>" target="_blank" class="btn btn-sm btn-outline-danger">
+                      <i class="fa-solid fa-file-pdf me-1"></i>Ver Ficha
+                    </a>
+                  <?php endif; ?>
+                </div>
+              </article>
+            </div>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </div>
     </section>
   </main>

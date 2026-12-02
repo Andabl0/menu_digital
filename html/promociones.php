@@ -1,9 +1,21 @@
 <?php
 session_start();
+require_once '../php/connect.php';
+
 $esta_logueado  = isset($_SESSION['id_usuario']);
 $nombre_usuario = $_SESSION['nombre'] ?? '';
 $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
 $rol_usuario    = $_SESSION['rol'] ?? 'cliente';
+
+// Consultar combos/promociones disponibles con PDO + try-catch
+$combos = [];
+try {
+    $stmt = $pdo->prepare("SELECT * FROM productos WHERE categoria = ? AND disponible = 1 ORDER BY id_producto ASC");
+    $stmt->execute(['combo']);
+    $combos = $stmt->fetchAll();
+} catch (PDOException $e) {
+    $combos = [];
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -92,29 +104,37 @@ $rol_usuario    = $_SESSION['rol'] ?? 'cliente';
         </div>
 
         <section class="row g-4">
-            <div class="col-12 col-md-6">
-                <article class="card-taco p-4 text-center border-warning border-3">
-                    <img src="../img/comboTacos.webp" style="width: 40vh;" alt="Combo Taquiza Familiar"><br>
-                    <div class="badge bg-warning text-dark fs-6 mb-2">Martes y Jueves</div>
-                    <h2>Combo Taquiza Familiar</h2>
-                    <p class="text-muted">15 tacos surtidos (pastor, bistec y suadero) + 1 orden de cebollitas + 1
-                        refresco de 2 litros.</p>
-                    <p class="display-6 fw-bold text-danger">$270 MXN</p>
-                    <a href="pedidos.php" class="btn btn-crunch mt-2">Ordenar este combo</a>
-                </article>
-            </div>
-
-            <div class="col-12 col-md-6">
-                <article class="card-taco p-4 text-center border-warning border-3">
-                    <img src="../img/combotacos2.webp" style="width: 40vh;" alt="Combo Pareja Andablo"><br>
-                    <div class="badge bg-warning text-dark fs-6 mb-2"> Todos los Días</div>
-                    <h2>Combo Pareja Andablo</h2>
-                    <p class="text-muted">4 tacos al pastor con queso fundido + 4 tacos de suadero + 2 aguas frescas de
-                        1 litro cada una.</p>
-                    <p class="display-6 fw-bold text-danger">$180 MXN</p>
-                    <a href="pedidos.php" class="btn btn-crunch mt-2">Ordenar este combo</a>
-                </article>
-            </div>
+            <?php if (empty($combos)): ?>
+                <div class="col-12">
+                    <div class="alert alert-warning text-center">Por el momento no hay promociones o combos disponibles.</div>
+                </div>
+            <?php else: ?>
+                <?php foreach ($combos as $c):
+                    $imgCombo = !empty($c['imagen']) ? "../" . $c['imagen'] : "../img/comboTacos.webp";
+                ?>
+                    <div class="col-12 col-md-6">
+                        <article class="card-taco p-4 text-center border-warning border-3 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <img src="<?= htmlspecialchars($imgCombo) ?>" style="width: 40vh;" alt="<?= htmlspecialchars($c['nombre']) ?>"><br>
+                                <div class="badge bg-warning text-dark fs-6 mb-2">Promoción Activa</div>
+                                <h2><?= htmlspecialchars($c['nombre']) ?></h2>
+                                <div class="text-muted mb-3"><?= $c['descripcion'] ?></div>
+                            </div>
+                            <div>
+                                <p class="display-6 fw-bold text-danger">$<?= number_format((float)$c['precio'], 2) ?> MXN</p>
+                                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                    <a href="pedidos.php" class="btn btn-crunch">Ordenar este combo</a>
+                                    <?php if (!empty($c['archivo_pdf'])): ?>
+                                        <a href="../<?= htmlspecialchars($c['archivo_pdf']) ?>" target="_blank" class="btn btn-outline-danger">
+                                            <i class="fa-solid fa-file-pdf me-1"></i>Ver Ficha PDF
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </section>
     </main>
 
