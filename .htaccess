@@ -1,0 +1,2 @@
+# Evitar que se liste el contenido de las carpetas (seguridad)
+Options -Indexes
