@@ -542,6 +542,17 @@ body.dark-mode .ticket-total-box {
   border-color: rgba(242, 183, 5, 0.4);
 }
 
+/* Footer en modo oscuro */
+body.dark-mode footer {
+  background-color: #120D0B !important;
+  color: #F7EFE9 !important;
+  border-top: 2px solid #473731;
+}
+
+body.dark-mode footer strong {
+  color: var(--color-mostaza) !important;
+}
+
 
 
 
