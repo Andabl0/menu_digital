@@ -485,3 +485,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+
+
+//Admin
+
+  // Panel Admin: Summernote, alertas y confirmacion de borrado
+  const editorSummernote = document.getElementById('summernote');
+  if (editorSummernote && typeof $ !== 'undefined' && $.fn.summernote) {
+    $('#summernote').summernote({
+      placeholder: 'Describe los ingredientes o detalles del platillo...',
+      tabsize: 2,
+      height: 150,
+      toolbar: [
+        ['style', ['bold', 'italic', 'underline']],
+        ['para', ['ul', 'ol']],
+        ['color', ['color']],
+        ['view', ['codeview']]
+      ]
+    });
+  }
+
+  document.querySelectorAll('.form-eliminar').forEach(form => {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      Swal.fire({
+        title: '¿Eliminar platillo?',
+        text: 'Esta accion no se puede deshacer.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#C8281E',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Si, eliminar',
+        cancelButtonText: 'Cancelar'
+      }).then(res => {
+        if (res.isConfirmed) form.submit();
+      });
+    });
+  });
+
+  const alertaAdmin = document.getElementById('alerta-admin');
+  if (alertaAdmin && alertaAdmin.dataset.tipo) {
+    Swal.fire({
+      icon: alertaAdmin.dataset.tipo,
+      title: alertaAdmin.dataset.titulo || '',
+      text: alertaAdmin.dataset.mensaje || '',
+      confirmButtonColor: '#C8281E'
+    });
+  }

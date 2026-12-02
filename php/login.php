@@ -20,7 +20,7 @@ if (isset($_POST['btn_login'])) {
     if (!empty($correo) && !empty($password)) {
 
         // Consulta preparada para evitar inyeccion SQL
-        $stmt = $conn->prepare("SELECT id_usuario, nombre, password, foto_perfil FROM usuarios WHERE correo = ?");
+        $stmt = $conn->prepare("SELECT id_usuario, nombre, password, foto_perfil, rol FROM usuarios WHERE correo = ?");
         $stmt->bind_param("s", $correo);
         $stmt->execute();
         $resultado = $stmt->get_result();
@@ -32,7 +32,8 @@ if (isset($_POST['btn_login'])) {
                 $_SESSION['id_usuario']  = $usuario['id_usuario'];
                 $_SESSION['nombre']      = $usuario['nombre'];
                 $_SESSION['foto_perfil'] = $usuario['foto_perfil'] ?? null;
-
+                $_SESSION['rol'] = $usuario['rol'] ?? 'cliente';
+                
                 $nombre_usuario = $usuario['nombre'];
                 $login_exitoso  = true;
 
