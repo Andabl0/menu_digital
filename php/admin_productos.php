@@ -162,7 +162,8 @@ try {
                     <li class="nav-item"><a class="nav-link" href="../html/index.php">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="../html/menu.php">Menú</a></li>
                     <li class="nav-item"><a class="nav-link" href="../html/pedidos.php">Pedidos</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="admin_productos.php"><i class="fa-solid fa-shield-halved me-1"></i>Panel Admin</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="admin_productos.php"><i class="fa-solid fa-toolbox me-1"></i>Administrar Menú</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admin_pedidos.php"><i class="fa-solid fa-clipboard-list me-1"></i>Pedidos</a></li>
                     <li class="nav-item"><a class="nav-link" href="perfil.php"><i class="fa-solid fa-user me-1"></i>Mi Perfil</a></li>
                 </ul>
             </div>
@@ -176,7 +177,12 @@ try {
             <h1 class="h2 fw-bold mb-1"><i class="fa-solid fa-toolbox text-danger me-2"></i>Administración del Menú</h1>
             <p class="text-muted mb-0">Gestiona platillos, precios, descripciones enriquecidas, fotos y fichas PDF.</p>
         </div>
-        <span class="badge bg-warning text-dark fs-6 px-3 py-2">Rol: Administrador</span>
+        <div class="d-flex align-items-center gap-2">
+            <a href="admin_pedidos.php" class="btn btn-outline-danger fw-bold rounded-pill px-3">
+                <i class="fa-solid fa-clipboard-list me-1"></i> Ver Pedidos
+            </a>
+            <span class="badge bg-warning text-dark fs-6 px-3 py-2">Rol: Administrador</span>
+        </div>
     </div>
 
     <div class="row g-4">
