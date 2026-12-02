@@ -1,49 +1,52 @@
 <?php
-//Conexion con el archivo connect.php
+// Conexion con el archivo connect.php
 require_once 'connect.php';
 
-if (isset($_POST['btn_register'])){
-$nombre = trim($_POST['nombre']);
-$apellido_paterno = trim($_POST['apellido_paterno']);
-$apellido_materno = trim($_POST['apellido_materno']);
-$correo = trim($_POST['correo']);
-$telefono = trim($_POST['telefono']);
-$password = ($_POST['password']);
-//Contraseña hash
-$password_hash = password_hash($password, PASSWORD_DEFAULT);
+$registro_exitoso = false;
+$mensaje_error = "";
 
-//Insertar el primer usuario 
+if (isset($_POST['btn_register'])) {
+    $nombre           = trim($_POST['nombre'] ?? '');
+    $apellido_paterno = trim($_POST['apellido_paterno'] ?? '');
+    $apellido_materno = trim($_POST['apellido_materno'] ?? '');
+    $correo           = trim($_POST['correo'] ?? '');
+    $telefono         = trim($_POST['telefono'] ?? '');
+    $password         = $_POST['password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
 
-$sql = "INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, correo, telefono, password) 
-        VALUES ('$nombre', '$apellido_paterno', '$apellido_materno', '$correo', '$telefono', '$password_hash')";
+    if (empty($nombre) || empty($apellido_paterno) || empty($correo) || empty($telefono) || empty($password)) {
+        $mensaje_error = "Por favor completa todos los campos obligatorios.";
+    } elseif ($password !== $confirm_password) {
+        $mensaje_error = "Las contraseñas no coinciden. Verifícalas de nuevo.";
+    } elseif (strlen($password) < 6) {
+        $mensaje_error = "La contraseña debe tener al menos 6 caracteres.";
+    } else {
+        // Verificar si el correo ya existe usando consulta preparada
+        $stmt_check = $conn->prepare("SELECT id_usuario FROM usuarios WHERE correo = ?");
+        $stmt_check->bind_param("s", $correo);
+        $stmt_check->execute();
+        $res_check = $stmt_check->get_result();
 
-if ($conn->query($sql) === TRUE) {
-    //CORRE CON EXITO
-    $registro_exitoso = true;
-} else {
-    echo "Error: " . $conn->error;
+        if ($res_check->num_rows > 0) {
+            $mensaje_error = "Ya existe una cuenta registrada con ese correo electrónico.";
+        } else {
+            // Contraseña hash
+            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+            // Insertar usuario con consulta preparada (proteccion contra Inyeccion SQL)
+            $stmt_insert = $conn->prepare("INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, correo, telefono, password) VALUES (?, ?, ?, ?, ?, ?)");
+            $stmt_insert->bind_param("ssssss", $nombre, $apellido_paterno, $apellido_materno, $correo, $telefono, $password_hash);
+
+            if ($stmt_insert->execute()) {
+                $registro_exitoso = true;
+            } else {
+                $mensaje_error = "No se pudo completar el registro. Inténtalo de nuevo.";
+            }
+            $stmt_insert->close();
+        }
+        $stmt_check->close();
+    }
 }
-if($registro_exitoso){
-     echo "
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            Swal.fire({
-                icon: 'success',
-                title: '¡Registrado correctamente!',
-                text: 'Bienvenido a la familia de Tacos Andablo 🌮',
-                timer: 2500,
-                timerProgressBar: true,
-                showConfirmButton: false,
-                allowOutsideClick: false
-            }).then(() => {
-                window.location.href = 'login.php';
-            });
-        });
-    </script>
-    ";
-}
-}
-
 ?>
     
 
@@ -222,6 +225,35 @@ if($registro_exitoso){
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../js/session.js"></script>
 
+    <?php if ($registro_exitoso): ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Registrado correctamente!',
+                text: 'Bienvenido a la familia de Tacos Andablo 🌮',
+                timer: 2500,
+                timerProgressBar: true,
+                showConfirmButton: false,
+                allowOutsideClick: false
+            }).then(() => {
+                window.location.href = 'login.php';
+            });
+        });
+    </script>
+    <?php elseif (!empty($mensaje_error)): ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error en el registro',
+                text: <?= json_encode($mensaje_error) ?>,
+                confirmButtonColor: '#C8281E',
+                confirmButtonText: 'Revisar'
+            });
+        });
+    </script>
+    <?php endif; ?>
 
 </body>
 </html>
