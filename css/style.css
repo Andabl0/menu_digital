@@ -271,8 +271,8 @@ body.dark-mode .btn-outline-secondary:hover {
 }
 
 .avatar-perfil {
-  width: 90px;
-  height: 90px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-rojo), var(--color-mostaza));
   color: #FFFFFF;
@@ -283,6 +283,39 @@ body.dark-mode .btn-outline-secondary:hover {
   font-weight: 800;
   box-shadow: 0 4px 10px rgba(200, 40, 30, 0.3);
   margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid var(--color-mostaza);
+}
+
+.avatar-perfil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-picker-item {
+  cursor: pointer;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  transition: all 0.2s ease-in-out;
+  padding: 4px;
+}
+
+.avatar-picker-item:hover,
+.avatar-picker-item.active {
+  border-color: var(--color-rojo);
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(200, 40, 30, 0.3);
+}
+
+.nav-avatar-mini {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-mostaza);
+  display: inline-block;
 }
 
 .theme-switch-container {
@@ -294,6 +327,221 @@ body.dark-mode .btn-outline-secondary:hover {
   border-radius: 12px;
   border: 1px solid var(--color-borde);
 }
+
+/* ==========================================================================
+   MÓDULO DE PEDIDOS 2.0 (LIVE TICKET Y CONTROLES INTERACTIVOS)
+   ========================================================================== */
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-rojo);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+/* Tarjetas de Selección de Entrega */
+.delivery-card {
+  border: 2px solid var(--color-borde);
+  border-radius: 14px;
+  padding: 1rem;
+  cursor: pointer;
+  background-color: var(--color-blanco);
+  transition: all 0.25s ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  user-select: none;
+}
+
+.delivery-card:hover {
+  border-color: var(--color-rojo);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.delivery-card.active {
+  border-color: var(--color-rojo);
+  background-color: rgba(242, 183, 5, 0.12);
+  box-shadow: 0 0 0 1px var(--color-rojo);
+}
+
+.delivery-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(200, 40, 30, 0.1);
+  color: var(--color-rojo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.delivery-card.active .delivery-icon {
+  background-color: var(--color-rojo);
+  color: #FFFFFF;
+}
+
+/* Selector de Cantidad interactivo (+ / -) */
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 170px;
+}
+
+.qty-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--color-borde);
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qty-btn:hover {
+  background-color: var(--color-mostaza);
+  border-color: var(--color-rojo);
+  color: var(--color-texto);
+  transform: scale(1.08);
+}
+
+.qty-input {
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  border-radius: 10px;
+}
+
+/* Chips / Badges rápidos de salsa e ingredientes */
+.salsa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-borde);
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.salsa-chip:hover {
+  border-color: var(--color-mostaza);
+  background-color: rgba(242, 183, 5, 0.15);
+  transform: translateY(-1px);
+}
+
+.salsa-chip.active {
+  background-color: var(--color-mostaza) !important;
+  border-color: var(--color-rojo) !important;
+  color: var(--color-texto) !important;
+  box-shadow: 0 2px 8px rgba(242, 183, 5, 0.45) !important;
+}
+
+/* Tarjeta Ticket / Comanda en Vivo */
+.ticket-card {
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-borde);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(42, 23, 16, 0.08);
+  position: sticky;
+  top: 90px;
+}
+
+.ticket-header {
+  background-color: var(--color-rojo);
+  color: #FFFFFF;
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.ticket-body {
+  padding: 1.5rem;
+}
+
+.ticket-divider {
+  border-top: 2px dashed var(--color-borde);
+  margin: 1rem 0;
+}
+
+.ticket-total-box {
+  background-color: rgba(242, 183, 5, 0.15);
+  border: 1.5px dashed var(--color-mostaza);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+/* Adaptación Modo Oscuro para componentes de Pedidos */
+body.dark-mode .delivery-card {
+  background-color: var(--color-blanco);
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+body.dark-mode .delivery-card.active {
+  background-color: rgba(242, 183, 5, 0.15);
+  border-color: var(--color-mostaza);
+}
+
+body.dark-mode .delivery-icon {
+  background-color: rgba(242, 183, 5, 0.15);
+  color: var(--color-mostaza);
+}
+
+body.dark-mode .qty-btn {
+  background-color: #1a1310;
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+body.dark-mode .qty-btn:hover {
+  background-color: var(--color-mostaza);
+  color: #1a1310;
+}
+
+body.dark-mode .salsa-chip {
+  background-color: #211916;
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+body.dark-mode .salsa-chip.active {
+  background-color: var(--color-mostaza);
+  border-color: var(--color-mostaza);
+  color: #1a1310;
+}
+
+body.dark-mode .ticket-card {
+  background-color: var(--color-blanco);
+  border-color: var(--color-borde);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .ticket-total-box {
+  background-color: rgba(242, 183, 5, 0.1);
+  border-color: rgba(242, 183, 5, 0.4);
+}
+
 
 
 

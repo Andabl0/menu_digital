@@ -5,6 +5,7 @@ session_start();
 // 2. Revisamos si hay un usuario logueado en la memoria del servidor
 $esta_logueado  = isset($_SESSION['id_usuario']);
 $nombre_usuario = $_SESSION['nombre'] ?? '';
+$foto_usuario   = $_SESSION['foto_perfil'] ?? null;
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -23,7 +24,7 @@ $nombre_usuario = $_SESSION['nombre'] ?? '';
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="../css/style.css?v=2.0">
+    <link rel="stylesheet" href="../css/style.css?v=2.1">
 </head>
 
 <body>
@@ -32,7 +33,7 @@ $nombre_usuario = $_SESSION['nombre'] ?? '';
     <header>
         <nav class="navbar navbar-expand-lg navbar-custom py-3">
             <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
                     <img src="../img/logo.png" alt="Logo Tacos Andablo" height="40vh">
                     <span>Tacos Andablo</span>
                 </a>
@@ -48,7 +49,7 @@ $nombre_usuario = $_SESSION['nombre'] ?? '';
                     <li class="nav-item"><a class="nav-link active" href="index.php">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
                     <li class="nav-item"><a class="nav-link" href="promociones.html">Promociones</a></li>
-                    <li class="nav-item"><a class="nav-link" href="pedidos.html">Pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pedidos.php">Pedidos</a></li>
                     <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
 
     <?php if ($esta_logueado): ?>
@@ -56,8 +57,13 @@ $nombre_usuario = $_SESSION['nombre'] ?? '';
              OPCIÓN A: USUARIO LOGUEADO (¡Hola, Irving!)
              ============================================== -->
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle text-warning fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="fa-solid fa-user me-1"></i> ¡Hola, <?= htmlspecialchars($nombre_usuario) ?>!
+            <a class="nav-link dropdown-toggle text-warning fw-bold d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <?php if (!empty($foto_usuario)): ?>
+                    <img src="../<?= htmlspecialchars($foto_usuario) ?>" alt="Avatar" class="nav-avatar-mini">
+                <?php else: ?>
+                    <i class="fa-solid fa-user me-1"></i>
+                <?php endif; ?>
+                <span>¡Hola, <?= htmlspecialchars($nombre_usuario) ?>!</span>
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow border-2">
                 <li>
@@ -100,7 +106,7 @@ $nombre_usuario = $_SESSION['nombre'] ?? '';
                     tortillas calientitas y salsa de la casa.</p>
                 <div class="d-flex flex-wrap gap-3 mt-4">
                     <a href="menu.html" class="btn btn-crunch"><i class="fa-solid fa-utensils me-2"></i>Ver el menú</a>
-                    <a href="pedidos.html" class="btn btn-crunch-amarillo"><i
+                    <a href="pedidos.php" class="btn btn-crunch-amarillo"><i
                             class="fa-solid fa-motorcycle me-2"></i>Hacer pedido</a>
                 </div>
             </div>

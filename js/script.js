@@ -63,62 +63,191 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // PEDIDOS (LocalStorage y Formulario)
+  // PEDIDOS (Multi-producto con steppers)
   // ==========================================
   const formulario = document.querySelector('#form-pedido');
   const contenedorResumen = document.querySelector('#resumen-pedido');
 
   if (formulario) {
+    // Referencias a elementos del ticket en vivo
+    const ticketServicio       = document.querySelector('#ticket-servicio');
+    const ticketItemsContainer = document.querySelector('#ticket-items-container');
+    const ticketEmptyMsg       = document.querySelector('#ticket-empty-msg');
+    const ticketSubtotal       = document.querySelector('#ticket-subtotal');
+    const ticketTotal          = document.querySelector('#ticket-total');
+    const ticketNotasBox       = document.querySelector('#ticket-notas-box');
+    const ticketNotasText      = document.querySelector('#ticket-notas-text');
+    const textareaNotas        = document.querySelector('#notas');
+    const btnEnviar            = document.querySelector('#btn-enviar-pedido');
+    const btnHint              = document.querySelector('#btn-hint');
+    const deliveryCards        = document.querySelectorAll('.delivery-card');
+    const salsaChips           = document.querySelectorAll('.salsa-chip');
+
+    // ---- FUNCIÓN PRINCIPAL: recalcular el ticket ----
+    function actualizarTicketMulti() {
+      const inputs = document.querySelectorAll('.item-qty-input');
+      let totalGeneral = 0;
+      let htmlItems    = '';
+      let hayItems     = false;
+
+      inputs.forEach(inp => {
+        const cant   = parseInt(inp.value) || 0;
+        const precio = parseFloat(inp.dataset.precio) || 0;
+        const nombre = inp.dataset.nombre || '—';
+
+        if (cant > 0) {
+          hayItems       = true;
+          const subtotal = cant * precio;
+          totalGeneral  += subtotal;
+
+          htmlItems += `
+            <div class="d-flex justify-content-between align-items-center py-1">
+              <span class="small"><strong>${cant}x</strong> ${nombre}</span>
+              <span class="text-danger fw-bold small">$${subtotal.toFixed(2)}</span>
+            </div>`;
+        }
+      });
+
+      // Render items o mensaje vacío
+      if (hayItems) {
+        ticketItemsContainer.innerHTML = htmlItems;
+        ticketEmptyMsg.style.display   = 'none';
+        btnEnviar.disabled             = false;
+        if (btnHint) btnHint.style.display = 'none';
+      } else {
+        ticketItemsContainer.innerHTML = '';
+        ticketEmptyMsg.style.display   = 'block';
+        btnEnviar.disabled             = true;
+        if (btnHint) btnHint.style.display = 'block';
+      }
+
+      // Totales
+      ticketSubtotal.textContent = `$${totalGeneral.toFixed(2)} MXN`;
+      ticketTotal.textContent    = `$${totalGeneral.toFixed(2)}`;
+
+      // Notas
+      const notasTexto = textareaNotas ? textareaNotas.value.trim() : '';
+      if (ticketNotasBox && ticketNotasText) {
+        if (notasTexto) {
+          ticketNotasBox.style.display = 'block';
+          ticketNotasText.textContent  = notasTexto;
+        } else {
+          ticketNotasBox.style.display = 'none';
+        }
+      }
+    }
+
+    // ---- STEPPERS: botones + / − por producto ----
+    document.querySelectorAll('.btn-item-plus').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id  = btn.dataset.id;
+        const inp = document.querySelector(`.item-qty-input[data-id="${id}"]`);
+        if (inp) {
+          const val = parseInt(inp.value) || 0;
+          if (val < 20) inp.value = val + 1;
+          actualizarTicketMulti();
+        }
+      });
+    });
+
+    document.querySelectorAll('.btn-item-minus').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id  = btn.dataset.id;
+        const inp = document.querySelector(`.item-qty-input[data-id="${id}"]`);
+        if (inp) {
+          const val = parseInt(inp.value) || 0;
+          if (val > 0) inp.value = val - 1;
+          actualizarTicketMulti();
+        }
+      });
+    });
+
+    // ---- NOTAS al escribir ----
+    if (textareaNotas) {
+      textareaNotas.addEventListener('input', actualizarTicketMulti);
+    }
+
+    // ---- TARJETAS de tipo de entrega ----
+    deliveryCards.forEach(card => {
+      card.addEventListener('click', () => {
+        deliveryCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        const radio = card.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+
+        const tipo = card.dataset.type;
+        if (ticketServicio) {
+          if (tipo === 'domicilio') {
+            ticketServicio.className = 'badge bg-warning text-dark rounded-pill px-3 py-1';
+            ticketServicio.innerHTML = '<i class="fa-solid fa-motorcycle me-1"></i> A Domicilio';
+          } else {
+            ticketServicio.className = 'badge bg-danger rounded-pill px-3 py-1';
+            ticketServicio.innerHTML = '<i class="fa-solid fa-bag-shopping me-1"></i> Pasar a Recoger';
+          }
+        }
+      });
+    });
+
+    // ---- CHIPS de Salsas ----
+    salsaChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
+        const chipsActivos = Array.from(document.querySelectorAll('.salsa-chip.active')).map(c => c.dataset.salsa);
+        if (textareaNotas) {
+          textareaNotas.value = chipsActivos.join(' · ');
+          actualizarTicketMulti();
+        }
+      });
+    });
+
+    // ---- Inicializar el ticket vacío ----
+    actualizarTicketMulti();
+
+    // ---- SUBMIT del formulario ----
     formulario.addEventListener('submit', (evento) => {
       evento.preventDefault();
 
-      const inputNombre = document.querySelector('#nombre');
+      const inputNombre   = document.querySelector('#nombre');
       const inputTelefono = document.querySelector('#telefono');
-      const selectTaco = document.querySelector('#taco');
-      const inputCantidad = document.querySelector('#cantidad');
-      const textareaNotas = document.querySelector('#notas');
-      const botonEnviar = formulario.querySelector('button[type="submit"]');
 
-      // 1. Validación 
-      if (!inputNombre.value.trim() || !inputTelefono.value.trim() || !selectTaco.value || inputCantidad.value < 1) {
+      // Validar nombre
+      if (!inputNombre.value.trim()) {
         inputNombre.classList.add('is-invalid');
         Swal.fire({
           icon: 'warning',
-          title: 'Campos incompletos',
-          text: 'Por favor llena todos los datos requeridos para tu orden.',
+          title: 'Falta tu nombre',
+          text: 'Por favor verifica que tu nombre esté correcto.',
+          confirmButtonColor: '#C8281E'
+        });
+        return;
+      }
+      inputNombre.classList.remove('is-invalid');
+      inputNombre.classList.add('is-valid');
+
+      // Validar que haya al menos un item (doble check frontend)
+      const hayAlgunItem = Array.from(document.querySelectorAll('.item-qty-input')).some(i => parseInt(i.value) > 0);
+      if (!hayAlgunItem) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Sin platillos',
+          text: 'Agrega al menos un taco o platillo a tu orden.',
           confirmButtonColor: '#C8281E'
         });
         return;
       }
 
-      inputNombre.classList.remove('is-invalid');
-      inputNombre.classList.add('is-valid');
-
-      // 2. Guardamos los datos de la orden
-      const pedido = {
-        cliente: inputNombre.value.trim(),
-        telefono: inputTelefono.value.trim(),
-        especialidad: selectTaco.value,
-        piezas: inputCantidad.value,
-        notas: textareaNotas.value.trim() || 'Sin notas especiales',
-        fecha: new Date().toLocaleTimeString()
-      };
-
-  
-      // 3. Animación de carga y envío al Backend con Fetch API
-      botonEnviar.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando a cocina...';
-      botonEnviar.disabled = true;
+      // Animación de carga
+      btnEnviar.innerHTML  = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando a cocina...';
+      btnEnviar.disabled   = true;
 
       Swal.fire({
         title: 'Enviando tu pedido a cocina...',
         html: 'Estamos confirmando los ingredientes con el taquero 🌮',
         allowOutsideClick: false,
-        didOpen: () => {
-          Swal.showLoading();
-        }
+        didOpen: () => { Swal.showLoading(); }
       });
 
-      // Enviamos los datos reales a procesar_pedido.php
+      // Enviar FormData (incluye todos los inputs name="productos[X]")
       const formData = new FormData(formulario);
 
       fetch('../php/procesar_pedido.php', {
@@ -126,17 +255,14 @@ document.addEventListener('DOMContentLoaded', () => {
         body: formData
       })
       .then(response => {
-        if (!response.ok) {
-          throw new Error('Error en el servidor (' + response.status + ')');
-        }
+        if (!response.ok) throw new Error('Error en el servidor (' + response.status + ')');
         return response.json();
       })
       .then(data => {
-        // Restauramos el botón
-        botonEnviar.innerHTML = '<i class="fa-solid fa-paper-plane me-2"></i>Confirmar Pedido';
-        botonEnviar.disabled = false;
+        btnEnviar.innerHTML = '<i class="fa-solid fa-paper-plane me-2"></i>Confirmar y Pedir';
+        btnEnviar.disabled  = false;
 
-        // Caso 1: El usuario no ha iniciado sesión
+        // Error de sesión
         if (data.status === 'error_auth') {
           Swal.fire({
             icon: 'warning',
@@ -147,15 +273,13 @@ document.addEventListener('DOMContentLoaded', () => {
             cancelButtonColor: '#6c757d',
             confirmButtonText: '<i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar Sesión',
             cancelButtonText: 'Cancelar'
-          }).then((result) => {
-            if (result.isConfirmed) {
-              window.location.href = '../php/login.php';
-            }
+          }).then(result => {
+            if (result.isConfirmed) window.location.href = '../php/login.php';
           });
           return;
         }
 
-        // Caso 2: Error de validación o stock
+        // Error de validación
         if (data.status === 'error') {
           Swal.fire({
             icon: 'error',
@@ -166,43 +290,62 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        // Caso 3: Éxito total en MySQL
+        // Éxito total
         if (data.status === 'success') {
-          const resumenPedido = {
-            folio: data.folio,
-            cliente: inputNombre.value.trim(),
+          // Construir HTML del desglose de items para el modal
+          let desgloseHtml = '';
+          if (data.items && data.items.length) {
+            desgloseHtml = '<ul class="list-unstyled text-start mt-2 mb-0">';
+            data.items.forEach(item => {
+              desgloseHtml += `<li>🌮 <strong>${item.cantidad}x</strong> ${item.nombre} — <span class="text-danger">$${parseFloat(item.subtotal).toFixed(2)}</span></li>`;
+            });
+            desgloseHtml += '</ul>';
+          }
+
+          // Guardar en localStorage
+          localStorage.setItem('ultimoPedidoAndablo', JSON.stringify({
+            folio:    data.folio,
+            cliente:  inputNombre.value.trim(),
             telefono: inputTelefono.value.trim(),
-            platillo: data.platillo,
-            cantidad: data.cantidad,
-            total: data.total,
+            items:    data.items,
+            total:    data.total,
             servicio: data.servicio,
-            notas: textareaNotas.value.trim() || 'Sin notas especiales',
-            fecha: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          };
+            notas:    textareaNotas ? textareaNotas.value.trim() : '',
+            fecha:    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          }));
 
-          // Guardar en localStorage de respaldo
-          localStorage.setItem('ultimoPedidoAndablo', JSON.stringify(resumenPedido));
+          // Renderizar la comanda confirmada en pantalla
+          renderizarConfirmacion({
+            folio:    data.folio,
+            cliente:  inputNombre.value.trim(),
+            telefono: inputTelefono.value.trim(),
+            items:    data.items,
+            total:    data.total,
+            servicio: data.servicio,
+            notas:    textareaNotas ? textareaNotas.value.trim() : 'Sin notas especiales',
+            fecha:    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          });
 
-          // Renderizar en el DOM la comanda
-          renderizarConfirmacion(resumenPedido);
-
-          // Modal de felicitación con folio real
+          // Modal de éxito con desglose
           Swal.fire({
             icon: 'success',
-            title: `¡Orden #${data.folio} Recibida!`,
-            html: `Gracias <b>${resumenPedido.cliente}</b>.<br>Tu pedido de <b>${data.cantidad}</b> orden(es) de <b>${data.platillo}</b> ya se guardó en el sistema.<br><br><span class="badge bg-danger fs-6">Total: $${data.total} MXN</span>`,
+            title: `¡Orden #${data.folio} Recibida! 🎉`,
+            html: `Gracias <b>${inputNombre.value.trim()}</b>, tu comanda ya está en cocina.<br><br>${desgloseHtml}<br><span class="badge bg-danger fs-6 px-3 py-2">Total: $${data.total} MXN</span>`,
             confirmButtonColor: '#1B7A3D',
             confirmButtonText: '¡A la orden, taquero!'
           });
 
-          // Limpiamos el formulario
+          // Resetear formulario y ticket
           formulario.reset();
           inputNombre.classList.remove('is-valid');
+          document.querySelectorAll('.item-qty-input').forEach(i => i.value = 0);
+          document.querySelectorAll('.salsa-chip.active').forEach(c => c.classList.remove('active'));
+          actualizarTicketMulti();
         }
       })
       .catch(error => {
-        botonEnviar.innerHTML = '<i class="fa-solid fa-paper-plane me-2"></i>Confirmar Pedido';
-        botonEnviar.disabled = false;
+        btnEnviar.innerHTML = '<i class="fa-solid fa-paper-plane me-2"></i>Confirmar y Pedir';
+        btnEnviar.disabled  = false;
 
         Swal.fire({
           icon: 'error',
@@ -214,9 +357,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Función para pintar la tarjeta verde en la pantalla con el Folio real
+  // Función para pintar la tarjeta verde en pantalla con el Folio real
   function renderizarConfirmacion(pedido) {
+    const contenedorResumen = document.querySelector('#resumen-pedido');
     if (!contenedorResumen) return;
+
+    let itemsHtml = '';
+    if (pedido.items && pedido.items.length) {
+      pedido.items.forEach(item => {
+        itemsHtml += `<li><strong>${item.cantidad}x</strong> ${item.nombre} — $${parseFloat(item.subtotal).toFixed(2)} MXN</li>`;
+      });
+    }
 
     contenedorResumen.innerHTML = `
       <div class="alert alert-success mt-4 p-4 border-2 shadow-sm rounded-4" role="alert">
@@ -225,9 +376,9 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="badge bg-success fs-6">$${pedido.total} MXN</span>
         </div>
         <p class="mb-1"><strong>Cliente:</strong> ${pedido.cliente} (${pedido.telefono})</p>
-        <p class="mb-1"><strong>Orden:</strong> ${pedido.cantidad} x ${pedido.platillo}</p>
         <p class="mb-1"><strong>Servicio:</strong> ${pedido.servicio}</p>
-        <p class="mb-1"><strong>Indicaciones:</strong> ${pedido.notas}</p>
+        <ul class="mb-1 ps-3">${itemsHtml}</ul>
+        <p class="mb-1"><strong>Indicaciones:</strong> ${pedido.notas || 'Sin notas especiales'}</p>
         <hr class="my-2">
         <p class="mb-0 text-muted"><small><i class="fa-solid fa-clock me-1"></i>Registrado a las: ${pedido.fecha}</small></p>
       </div>
