@@ -37,7 +37,7 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css?v=2.2">
+    <link rel="stylesheet" href="../css/style.css?v=2.3">
 </head>
 
 <body>
@@ -320,12 +320,12 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
                             </p>
                         </div>
                     </div>
-
-                    <!-- Contenedor donde JS inyectará el resumen confirmado -->
-                    <div id="resumen-pedido"></div>
                 </div>
 
             </div>
+
+            <!-- Contenedor donde JS inyectará el resumen confirmado (a lo ancho, sin chocar con el ticket sticky) -->
+            <div id="resumen-pedido"></div>
         </form>
     </main>
 

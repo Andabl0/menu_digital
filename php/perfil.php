@@ -224,7 +224,7 @@ $_SESSION['foto_perfil'] = $foto_perfil_actual;
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Estilos de Tacos Andablo -->
-    <link rel="stylesheet" href="../css/style.css?v=2.2">
+    <link rel="stylesheet" href="../css/style.css?v=2.3">
 </head>
 
 <body>

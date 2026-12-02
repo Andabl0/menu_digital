@@ -24,7 +24,7 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="../css/style.css?v=2.2">
+    <link rel="stylesheet" href="../css/style.css?v=2.3">
 </head>
 
 <body>
