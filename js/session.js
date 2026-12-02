@@ -71,3 +71,39 @@ if (formRegister) {
     }
   });
 }
+
+// ==========================================
+// ALERTAS DE PHP EN LOGIN Y REGISTRO (sin JS inline)
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const alertaSesion = document.getElementById("session-alert");
+  if (!alertaSesion || !alertaSesion.dataset.tipo) return;
+
+  const tipo     = alertaSesion.dataset.tipo;
+  const titulo   = alertaSesion.dataset.titulo || "";
+  const texto    = alertaSesion.dataset.texto || "";
+  const redirect = alertaSesion.dataset.redirect || "";
+  const timer    = parseInt(alertaSesion.dataset.timer, 10) || 0;
+
+  const config = {
+    icon: tipo,
+    title: titulo,
+    text: texto,
+    confirmButtonColor: "#C8281E"
+  };
+
+  if (timer > 0) {
+    config.timer = timer;
+    config.timerProgressBar = true;
+    config.showConfirmButton = false;
+    config.allowOutsideClick = false;
+  } else if (alertaSesion.dataset.btn) {
+    config.confirmButtonText = alertaSesion.dataset.btn;
+  }
+
+  Swal.fire(config).then(() => {
+    if (redirect) {
+      window.location.href = redirect;
+    }
+  });
+});

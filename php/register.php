@@ -223,36 +223,23 @@ if (isset($_POST['btn_register'])) {
 
     </div>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="../js/session.js"></script>
+    <script src="../js/session.js?v=1.1"></script>
 
     <?php if ($registro_exitoso): ?>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            Swal.fire({
-                icon: 'success',
-                title: '¡Registrado correctamente!',
-                text: 'Bienvenido a la familia de Tacos Andablo 🌮',
-                timer: 2500,
-                timerProgressBar: true,
-                showConfirmButton: false,
-                allowOutsideClick: false
-            }).then(() => {
-                window.location.href = 'login.php';
-            });
-        });
-    </script>
+        <div id="session-alert" class="d-none"
+             data-tipo="success"
+             data-titulo="¡Registrado correctamente!"
+             data-texto="Bienvenido a la familia de Tacos Andablo 🌮"
+             data-timer="2500"
+             data-redirect="login.php">
+        </div>
     <?php elseif (!empty($mensaje_error)): ?>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            Swal.fire({
-                icon: 'error',
-                title: 'Error en el registro',
-                text: <?= json_encode($mensaje_error) ?>,
-                confirmButtonColor: '#C8281E',
-                confirmButtonText: 'Revisar'
-            });
-        });
-    </script>
+        <div id="session-alert" class="d-none"
+             data-tipo="error"
+             data-titulo="Error en el registro"
+             data-texto="<?= htmlspecialchars($mensaje_error) ?>"
+             data-btn="Revisar">
+        </div>
     <?php endif; ?>
 
 </body>

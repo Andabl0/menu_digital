@@ -57,31 +57,6 @@ if (isset($_POST['btn_login'])) {
     } else {
         $mensaje_error = "Por favor llena todos los campos.";
     }
-
-    if($login_exitoso){
-    echo "
-     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            Swal.fire({
-                icon: 'success',
-                title: '¡Bienvenido, $nombre_usuario!',
-                text: 'Accediendo a Tacos Andablo 🌮',
-                timer: 2000,
-                timerProgressBar: true,
-                showConfirmButton: false,
-                allowOutsideClick: false
-            }).then(() => {
-                // Redirige al menú principal:
-                window.location.href = '../html/index.php';
-            });
-            });
-        </script>
-        
-    ";
-}
-
-
-    
 }
 
 ?>
@@ -182,20 +157,23 @@ if (isset($_POST['btn_login'])) {
 
     <!-- Script opcional y súper básico de 6 líneas para alternar el ojito de la contraseña -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="../js/session.js"></script>
+    <script src="../js/session.js?v=1.1"></script>
 
-    <?php if (!empty($mensaje_error)): ?>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            Swal.fire({
-                icon: 'error',
-                title: 'No se pudo iniciar sesión',
-                text: <?= json_encode($mensaje_error) ?>,
-                confirmButtonColor: '#C8281E',
-                confirmButtonText: 'Intentar de nuevo'
-            });
-        });
-    </script>
+    <?php if ($login_exitoso): ?>
+        <div id="session-alert" class="d-none"
+             data-tipo="success"
+             data-titulo="<?= htmlspecialchars('¡Bienvenido, ' . $nombre_usuario . '!') ?>"
+             data-texto="Accediendo a Tacos Andablo 🌮"
+             data-timer="2000"
+             data-redirect="../html/index.php">
+        </div>
+    <?php elseif (!empty($mensaje_error)): ?>
+        <div id="session-alert" class="d-none"
+             data-tipo="error"
+             data-titulo="No se pudo iniciar sesión"
+             data-texto="<?= htmlspecialchars($mensaje_error) ?>"
+             data-btn="Intentar de nuevo">
+        </div>
     <?php endif; ?>
 </body>
 </html>
