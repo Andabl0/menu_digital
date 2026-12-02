@@ -31,67 +31,90 @@ if (isset($_POST['btn_guardar'])) {
     } else {
         $ruta_imagen = null;
         $ruta_pdf    = null;
-        $error_archivo = false;
 
-        // A) Validar y guardar IMAGEN (si subió una nueva)
-        if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
-            $tmpImg = $_FILES['imagen']['tmp_name'];
-            $mimeImg = mime_content_type($tmpImg);
-
-            if ($mimeImg === 'image/jpeg' || $mimeImg === 'image/png' || $mimeImg === 'image/webp') {
-                $ext = ($mimeImg === 'image/png') ? 'png' : (($mimeImg === 'image/webp') ? 'webp' : 'jpg');
-                $nombreImg = "prod_" . time() . "." . $ext;
-                $ruta_imagen = "img/productos/" . $nombreImg;
-                move_uploaded_file($tmpImg, "../" . $ruta_imagen);
-            } else {
-                $error_archivo = true;
-                $alerta_tipo = "error"; $alerta_titulo = "Imagen no válida"; $alerta_mensaje = "Solo JPG, PNG o WEBP.";
-            }
-        }
-
-        // B) Validar y guardar PDF (si subió uno nuevo)
-        if (!$error_archivo && isset($_FILES['archivo_pdf']) && $_FILES['archivo_pdf']['error'] === UPLOAD_ERR_OK) {
-            $tmpPdf = $_FILES['archivo_pdf']['tmp_name'];
-            $mimePdf = mime_content_type($tmpPdf);
-
-            if ($mimePdf === 'application/pdf') {
-                $nombrePdf = "ficha_" . time() . ".pdf";
-                $ruta_pdf = "uploads/pdf/" . $nombrePdf;
-                move_uploaded_file($tmpPdf, "../" . $ruta_pdf);
-            } else {
-                $error_archivo = true;
-                $alerta_tipo = "error"; $alerta_titulo = "Archivo no válido"; $alerta_mensaje = "Solo se permiten archivos PDF.";
-            }
-        }
-
-        // C) Guardar en MySQL usando PDO + try-catch
-        if (!$error_archivo) {
-            try {
-                if ($id_editar > 0) {
-                    // Si está editando y no subió foto/pdf nuevos, conservamos los viejos
-                    $stmtOld = $pdo->prepare("SELECT imagen, archivo_pdf FROM productos WHERE id_producto = ?");
-                    $stmtOld->execute([$id_editar]);
-                    $viejo = $stmtOld->fetch();
-
-                    if ($ruta_imagen === null) $ruta_imagen = $viejo['imagen'];
-                    if ($ruta_pdf === null)    $ruta_pdf    = $viejo['archivo_pdf'];
-
-                    $sql = "UPDATE productos SET nombre = ?, precio = ?, descripcion = ?, categoria = ?, disponible = ?, imagen = ?, archivo_pdf = ? WHERE id_producto = ?";
-                    $stmt = $pdo->prepare($sql);
-                    $stmt->execute([$nombre, $precio, $descripcion, $categoria, $disponible, $ruta_imagen, $ruta_pdf, $id_editar]);
-
-                    $alerta_tipo = "success"; $alerta_titulo = "¡Actualizado!"; $alerta_mensaje = "Platillo modificado con éxito.";
-                } else {
-                    // Nuevo producto (INSERT)
-                    $sql = "INSERT INTO productos (nombre, precio, descripcion, categoria, disponible, imagen, archivo_pdf) VALUES (?, ?, ?, ?, ?, ?, ?)";
-                    $stmt = $pdo->prepare($sql);
-                    $stmt->execute([$nombre, $precio, $descripcion, $categoria, $disponible, $ruta_imagen, $ruta_pdf]);
-
-                    $alerta_tipo = "success"; $alerta_titulo = "¡Agregado!"; $alerta_mensaje = "Nuevo platillo guardado.";
+        try {
+            // A) Validar y guardar IMAGEN (si subio una nueva)
+            if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] !== UPLOAD_ERR_NO_FILE) {
+                if ($_FILES['imagen']['error'] !== UPLOAD_ERR_OK) {
+                    throw new Exception("No se pudo subir la imagen (revisa el tamaño o archivo).");
                 }
-            } catch (PDOException $e) {
-                $alerta_tipo = "error"; $alerta_titulo = "Error"; $alerta_mensaje = "No se pudo guardar en la base de datos.";
+                if ($_FILES['imagen']['size'] > 3 * 1024 * 1024) {
+                    throw new Exception("La imagen supera el límite de 3 MB.");
+                }
+
+                $tmpImg  = $_FILES['imagen']['tmp_name'];
+                $mimeImg = mime_content_type($tmpImg);
+
+                if ($mimeImg !== 'image/jpeg' && $mimeImg !== 'image/png' && $mimeImg !== 'image/webp') {
+                    throw new Exception("Formato de imagen no válido. Usa JPG, PNG o WEBP.");
+                }
+
+                $ext = ($mimeImg === 'image/png') ? 'png' : (($mimeImg === 'image/webp') ? 'webp' : 'jpg');
+                $carpetaImg = __DIR__ . "/../img/productos";
+                if (!is_dir($carpetaImg)) {
+                    mkdir($carpetaImg, 0755, true);
+                }
+
+                $nombreImg = "prod_" . time() . "." . $ext;
+                if (!@move_uploaded_file($tmpImg, $carpetaImg . "/" . $nombreImg)) {
+                    throw new Exception("Error del servidor al guardar la imagen.");
+                }
+                $ruta_imagen = "img/productos/" . $nombreImg;
             }
+
+            // B) Validar y guardar PDF (si subio uno nuevo)
+            if (isset($_FILES['archivo_pdf']) && $_FILES['archivo_pdf']['error'] !== UPLOAD_ERR_NO_FILE) {
+                if ($_FILES['archivo_pdf']['error'] !== UPLOAD_ERR_OK) {
+                    throw new Exception("No se pudo subir el PDF (revisa el tamaño o archivo).");
+                }
+                if ($_FILES['archivo_pdf']['size'] > 5 * 1024 * 1024) {
+                    throw new Exception("El PDF supera el límite de 5 MB.");
+                }
+
+                $tmpPdf  = $_FILES['archivo_pdf']['tmp_name'];
+                $mimePdf = mime_content_type($tmpPdf);
+
+                if ($mimePdf !== 'application/pdf') {
+                    throw new Exception("El archivo adjunto debe ser un documento PDF válido.");
+                }
+
+                $carpetaPdf = __DIR__ . "/../uploads/pdf";
+                if (!is_dir($carpetaPdf)) {
+                    mkdir($carpetaPdf, 0755, true);
+                }
+
+                $nombrePdf = "ficha_" . time() . ".pdf";
+                if (!@move_uploaded_file($tmpPdf, $carpetaPdf . "/" . $nombrePdf)) {
+                    throw new Exception("Error del servidor al guardar el PDF.");
+                }
+                $ruta_pdf = "uploads/pdf/" . $nombrePdf;
+            }
+
+            // C) Guardar en MySQL usando PDO
+            if ($id_editar > 0) {
+                $stmtOld = $pdo->prepare("SELECT imagen, archivo_pdf FROM productos WHERE id_producto = ?");
+                $stmtOld->execute([$id_editar]);
+                $viejo = $stmtOld->fetch();
+
+                if ($ruta_imagen === null) $ruta_imagen = $viejo['imagen'] ?? null;
+                if ($ruta_pdf === null)    $ruta_pdf    = $viejo['archivo_pdf'] ?? null;
+
+                $sql = "UPDATE productos SET nombre = ?, precio = ?, descripcion = ?, categoria = ?, disponible = ?, imagen = ?, archivo_pdf = ? WHERE id_producto = ?";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([$nombre, $precio, $descripcion, $categoria, $disponible, $ruta_imagen, $ruta_pdf, $id_editar]);
+
+                $alerta_tipo = "success"; $alerta_titulo = "¡Actualizado!"; $alerta_mensaje = "Platillo modificado con éxito.";
+            } else {
+                $sql = "INSERT INTO productos (nombre, precio, descripcion, categoria, disponible, imagen, archivo_pdf) VALUES (?, ?, ?, ?, ?, ?, ?)";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([$nombre, $precio, $descripcion, $categoria, $disponible, $ruta_imagen, $ruta_pdf]);
+
+                $alerta_tipo = "success"; $alerta_titulo = "¡Agregado!"; $alerta_mensaje = "Nuevo platillo guardado.";
+            }
+        } catch (PDOException $e) {
+            $alerta_tipo = "error"; $alerta_titulo = "Error de base de datos"; $alerta_mensaje = "No se pudo guardar en la base de datos.";
+        } catch (Exception $e) {
+            $alerta_tipo = "error"; $alerta_titulo = "Error al subir archivo"; $alerta_mensaje = $e->getMessage();
         }
     }
 }
@@ -142,7 +165,7 @@ try {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Summernote Lite (Editor de texto enriquecido sin API key) -->
     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=2.3">
+    <link rel="stylesheet" href="../css/style.css?v=2.4">
 </head>
 <body>
 
@@ -331,3 +354,20 @@ try {
         <p class="mb-0"><strong>Tacos Andablo</strong> &copy; <?= date('Y') ?> · Panel Administrativo</p>
     </div>
 </footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/script.js?v=3.2"></script>
+
+<?php if (!empty($alerta_tipo)): ?>
+    <div id="alerta-admin" class="d-none"
+         data-tipo="<?= htmlspecialchars($alerta_tipo) ?>"
+         data-titulo="<?= htmlspecialchars($alerta_titulo) ?>"
+         data-mensaje="<?= htmlspecialchars($alerta_mensaje) ?>">
+    </div>
+<?php endif; ?>
+
+</body>
+</html>

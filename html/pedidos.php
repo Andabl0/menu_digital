@@ -37,7 +37,7 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css?v=2.3">
+    <link rel="stylesheet" href="../css/style.css?v=2.4">
 </head>
 
 <body>
@@ -347,7 +347,7 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
 
-    <script src="../js/script.js?v=3.0"></script>
+    <script src="../js/script.js?v=3.2"></script>
 </body>
 
 </html>

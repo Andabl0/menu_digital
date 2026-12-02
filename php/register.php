@@ -21,30 +21,27 @@ if (isset($_POST['btn_register'])) {
     } elseif (strlen($password) < 6) {
         $mensaje_error = "La contraseña debe tener al menos 6 caracteres.";
     } else {
-        // Verificar si el correo ya existe usando consulta preparada
-        $stmt_check = $conn->prepare("SELECT id_usuario FROM usuarios WHERE correo = ?");
-        $stmt_check->bind_param("s", $correo);
-        $stmt_check->execute();
-        $res_check = $stmt_check->get_result();
+        try {
+            // Verificar si el correo ya existe usando consulta preparada
+            $stmt_check = $conn->prepare("SELECT id_usuario FROM usuarios WHERE correo = ?");
+            $stmt_check->bind_param("s", $correo);
+            $stmt_check->execute();
+            $res_check = $stmt_check->get_result();
 
-        if ($res_check->num_rows > 0) {
-            $mensaje_error = "Ya existe una cuenta registrada con ese correo electrónico.";
-        } else {
-            // Contraseña hash
-            $password_hash = password_hash($password, PASSWORD_DEFAULT);
-
-            // Insertar usuario con consulta preparada (proteccion contra Inyeccion SQL)
-            $stmt_insert = $conn->prepare("INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, correo, telefono, password) VALUES (?, ?, ?, ?, ?, ?)");
-            $stmt_insert->bind_param("ssssss", $nombre, $apellido_paterno, $apellido_materno, $correo, $telefono, $password_hash);
-
-            if ($stmt_insert->execute()) {
-                $registro_exitoso = true;
+            if ($res_check->num_rows > 0) {
+                $mensaje_error = "Ya existe una cuenta registrada con ese correo electrónico.";
             } else {
-                $mensaje_error = "No se pudo completar el registro. Inténtalo de nuevo.";
+                $password_hash = password_hash($password, PASSWORD_DEFAULT);
+                $stmt_insert = $conn->prepare("INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, correo, telefono, password) VALUES (?, ?, ?, ?, ?, ?)");
+                $stmt_insert->bind_param("ssssss", $nombre, $apellido_paterno, $apellido_materno, $correo, $telefono, $password_hash);
+                $stmt_insert->execute();
+                $stmt_insert->close();
+                $registro_exitoso = true;
             }
-            $stmt_insert->close();
+            $stmt_check->close();
+        } catch (mysqli_sql_exception $e) {
+            $mensaje_error = "No se pudo completar el registro. Inténtalo de nuevo.";
         }
-        $stmt_check->close();
     }
 }
 ?>

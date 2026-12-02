@@ -18,11 +18,17 @@ if (isset($_POST['btn_entregar'])) {
     $id_venta = (int)($_POST['id_venta'] ?? 0);
     if ($id_venta > 0) {
         try {
-            $stmt = $pdo->prepare("UPDATE venta SET estado = 'entregado' WHERE id_venta = ?");
+            $stmt = $pdo->prepare("UPDATE venta SET estado = 'entregado' WHERE id_venta = ? AND estado = 'pendiente'");
             $stmt->execute([$id_venta]);
-            $alerta_tipo    = "success";
-            $alerta_titulo  = "¡Pedido #$id_venta Entregado!";
-            $alerta_mensaje = "La comanda se marcó como entregada.";
+            if ($stmt->rowCount() > 0) {
+                $alerta_tipo    = "success";
+                $alerta_titulo  = "¡Pedido #$id_venta Entregado!";
+                $alerta_mensaje = "La comanda se marcó como entregada.";
+            } else {
+                $alerta_tipo    = "warning";
+                $alerta_titulo  = "Sin cambios";
+                $alerta_mensaje = "El pedido #$id_venta no existe o ya había sido entregado.";
+            }
         } catch (PDOException $e) {
             $alerta_tipo    = "error";
             $alerta_titulo  = "Error";
@@ -65,7 +71,7 @@ try {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css?v=2.3">
+    <link rel="stylesheet" href="../css/style.css?v=2.4">
 </head>
 <body>
 
@@ -169,7 +175,7 @@ try {
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="../js/script.js?v=3.1"></script>
+<script src="../js/script.js?v=3.2"></script>
 
 <?php if (!empty($alerta_tipo)): ?>
     <div id="alerta-admin" class="d-none"

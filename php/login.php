@@ -18,38 +18,35 @@ if (isset($_POST['btn_login'])) {
 
     // Validamos que no vengan vacíos
     if (!empty($correo) && !empty($password)) {
+        try {
+            // Consulta preparada para evitar inyeccion SQL
+            $stmt = $conn->prepare("SELECT id_usuario, nombre, password, foto_perfil, rol FROM usuarios WHERE correo = ?");
+            $stmt->bind_param("s", $correo);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
 
-        // Consulta preparada para evitar inyeccion SQL
-        $stmt = $conn->prepare("SELECT id_usuario, nombre, password, foto_perfil, rol FROM usuarios WHERE correo = ?");
-        $stmt->bind_param("s", $correo);
-        $stmt->execute();
-        $resultado = $stmt->get_result();
+            if ($resultado->num_rows > 0) {
+                $usuario = $resultado->fetch_assoc();
 
-        if ($resultado->num_rows > 0) {
-            $usuario = $resultado->fetch_assoc();
+                if (password_verify($password, $usuario['password'])) {
+                    $_SESSION['id_usuario']  = $usuario['id_usuario'];
+                    $_SESSION['nombre']      = $usuario['nombre'];
+                    $_SESSION['foto_perfil'] = $usuario['foto_perfil'] ?? null;
+                    $_SESSION['rol']         = $usuario['rol'] ?? 'cliente';
 
-            if (password_verify($password, $usuario['password'])) {
-                $_SESSION['id_usuario']  = $usuario['id_usuario'];
-                $_SESSION['nombre']      = $usuario['nombre'];
-                $_SESSION['foto_perfil'] = $usuario['foto_perfil'] ?? null;
-                $_SESSION['rol'] = $usuario['rol'] ?? 'cliente';
-                
-                $nombre_usuario = $usuario['nombre'];
-                $login_exitoso  = true;
-
+                    $nombre_usuario = $usuario['nombre'];
+                    $login_exitoso  = true;
+                } else {
+                    $mensaje_error = "La contraseña ingresada es incorrecta.";
+                }
             } else {
-                // Contraseña incorrecta
-                $mensaje_error = "La contraseña ingresada es incorrecta.";
+                $mensaje_error = "No existe ninguna cuenta registrada con este correo.";
             }
 
-        } else {
-            // El correo no está registrado
-            $mensaje_error = "No existe ninguna cuenta registrada con este correo.";
+            $stmt->close();
+        } catch (mysqli_sql_exception $e) {
+            $mensaje_error = "Ocurrió un error al consultar tu cuenta. Inténtalo de nuevo.";
         }
-
-        // Cerramos la consulta preparada
-        $stmt->close();
-
     } else {
         $mensaje_error = "Por favor llena todos los campos.";
     }

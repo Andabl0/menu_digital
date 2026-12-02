@@ -33,19 +33,20 @@ if (isset($_POST['btn_guardar_avatar'])) {
         ];
 
         if (in_array($avatar_seleccionado, $avatares_permitidos, true)) {
-            $stmt_av = $conn->prepare("UPDATE usuarios SET foto_perfil = ? WHERE id_usuario = ?");
-            $stmt_av->bind_param("si", $avatar_seleccionado, $id_usuario);
-            if ($stmt_av->execute()) {
+            try {
+                $stmt_av = $conn->prepare("UPDATE usuarios SET foto_perfil = ? WHERE id_usuario = ?");
+                $stmt_av->bind_param("si", $avatar_seleccionado, $id_usuario);
+                $stmt_av->execute();
+                $stmt_av->close();
                 $_SESSION['foto_perfil'] = $avatar_seleccionado;
                 $alerta_tipo = "success";
                 $alerta_titulo = "¡Avatar actualizado!";
                 $alerta_mensaje = "Tu nuevo avatar taquero se guardó con éxito.";
-            } else {
+            } catch (mysqli_sql_exception $e) {
                 $alerta_tipo = "error";
                 $alerta_titulo = "Error";
-                $alerta_mensaje = "No se pudo actualizar el avatar en la base de datos: " . $conn->error;
+                $alerta_mensaje = "No se pudo actualizar el avatar en la base de datos.";
             }
-            $stmt_av->close();
         } else {
             $alerta_tipo = "warning";
             $alerta_titulo = "Avatar no válido";
@@ -81,23 +82,28 @@ if (isset($_POST['btn_guardar_avatar'])) {
                 } else {
                     $extension = $mimesPermitidos[$mimeReal];
                     $nombreUnico = "avatar_" . $id_usuario . "_" . time() . "." . $extension;
-                    $rutaDestinoFisica = __DIR__ . "/../img/perfiles/" . $nombreUnico;
+                    $carpetaPerfiles = __DIR__ . "/../img/perfiles";
+                    if (!is_dir($carpetaPerfiles)) {
+                        mkdir($carpetaPerfiles, 0755, true);
+                    }
+                    $rutaDestinoFisica = $carpetaPerfiles . "/" . $nombreUnico;
                     $rutaWebRelativa   = "img/perfiles/" . $nombreUnico;
 
-                    if (move_uploaded_file($archivoTmp, $rutaDestinoFisica)) {
-                        $stmt_foto = $conn->prepare("UPDATE usuarios SET foto_perfil = ? WHERE id_usuario = ?");
-                        $stmt_foto->bind_param("si", $rutaWebRelativa, $id_usuario);
-                        if ($stmt_foto->execute()) {
+                    if (@move_uploaded_file($archivoTmp, $rutaDestinoFisica)) {
+                        try {
+                            $stmt_foto = $conn->prepare("UPDATE usuarios SET foto_perfil = ? WHERE id_usuario = ?");
+                            $stmt_foto->bind_param("si", $rutaWebRelativa, $id_usuario);
+                            $stmt_foto->execute();
+                            $stmt_foto->close();
                             $_SESSION['foto_perfil'] = $rutaWebRelativa;
                             $alerta_tipo = "success";
                             $alerta_titulo = "¡Foto subida con éxito!";
                             $alerta_mensaje = "Tu nueva foto de perfil ya está activa en tu cuenta.";
-                        } else {
+                        } catch (mysqli_sql_exception $e) {
                             $alerta_tipo = "error";
                             $alerta_titulo = "Error";
-                            $alerta_mensaje = "Error al actualizar la base de datos: " . $conn->error;
+                            $alerta_mensaje = "No se pudo guardar la foto en la base de datos.";
                         }
-                        $stmt_foto->close();
                     } else {
                         $alerta_tipo = "error";
                         $alerta_titulo = "Error de servidor";
@@ -139,38 +145,38 @@ if (isset($_POST['btn_actualizar'])) {
                 $alerta_titulo = "No coinciden";
                 $alerta_mensaje = "Las contraseñas escritas no coinciden. Verifícalas de nuevo.";
             } else {
-                $password_hash = password_hash($password_nueva, PASSWORD_DEFAULT);
-                $stmt_update = $conn->prepare("UPDATE usuarios SET nombre = ?, apellido_paterno = ?, apellido_materno = ?, telefono = ?, password = ? WHERE id_usuario = ?");
-                $stmt_update->bind_param("sssssi", $nombre, $apellido_paterno, $apellido_materno, $telefono, $password_hash, $id_usuario);
-
-                if ($stmt_update->execute()) {
+                try {
+                    $password_hash = password_hash($password_nueva, PASSWORD_DEFAULT);
+                    $stmt_update = $conn->prepare("UPDATE usuarios SET nombre = ?, apellido_paterno = ?, apellido_materno = ?, telefono = ?, password = ? WHERE id_usuario = ?");
+                    $stmt_update->bind_param("sssssi", $nombre, $apellido_paterno, $apellido_materno, $telefono, $password_hash, $id_usuario);
+                    $stmt_update->execute();
+                    $stmt_update->close();
                     $_SESSION['nombre'] = $nombre;
                     $alerta_tipo = "success";
                     $alerta_titulo = "¡Datos actualizados!";
                     $alerta_mensaje = "Tus datos personales y contraseña se modificaron con éxito.";
-                } else {
+                } catch (mysqli_sql_exception $e) {
                     $alerta_tipo = "error";
                     $alerta_titulo = "Error";
-                    $alerta_mensaje = "No fue posible actualizar tus datos: " . $conn->error;
+                    $alerta_mensaje = "No fue posible actualizar tus datos.";
                 }
-                $stmt_update->close();
             }
         } else {
             // Caso 2: Solo actualiza datos personales (mantiene la misma contraseña)
-            $stmt_update = $conn->prepare("UPDATE usuarios SET nombre = ?, apellido_paterno = ?, apellido_materno = ?, telefono = ? WHERE id_usuario = ?");
-            $stmt_update->bind_param("ssssi", $nombre, $apellido_paterno, $apellido_materno, $telefono, $id_usuario);
-
-            if ($stmt_update->execute()) {
+            try {
+                $stmt_update = $conn->prepare("UPDATE usuarios SET nombre = ?, apellido_paterno = ?, apellido_materno = ?, telefono = ? WHERE id_usuario = ?");
+                $stmt_update->bind_param("ssssi", $nombre, $apellido_paterno, $apellido_materno, $telefono, $id_usuario);
+                $stmt_update->execute();
+                $stmt_update->close();
                 $_SESSION['nombre'] = $nombre;
                 $alerta_tipo = "success";
                 $alerta_titulo = "¡Perfil actualizado!";
                 $alerta_mensaje = "Tus datos personales se han guardado correctamente.";
-            } else {
+            } catch (mysqli_sql_exception $e) {
                 $alerta_tipo = "error";
                 $alerta_titulo = "Error";
-                $alerta_mensaje = "No fue posible actualizar tus datos: " . $conn->error;
+                $alerta_mensaje = "No fue posible actualizar tus datos.";
             }
-            $stmt_update->close();
         }
     }
 }
@@ -218,7 +224,7 @@ $_SESSION['foto_perfil'] = $foto_perfil_actual;
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Estilos de Tacos Andablo -->
-    <link rel="stylesheet" href="../css/style.css?v=2.3">
+    <link rel="stylesheet" href="../css/style.css?v=2.4">
 </head>
 
 <body>
@@ -551,7 +557,7 @@ $_SESSION['foto_perfil'] = $foto_perfil_actual;
         crossorigin="anonymous"></script>
 
     <!-- Script Global de Tacos Andablo (Modo Oscuro y Perfil) -->
-    <script src="../js/script.js?v=3.1"></script>
+    <script src="../js/script.js?v=3.2"></script>
 
     <?php if (!empty($alerta_tipo)): ?>
         <div id="alerta-perfil" class="d-none"

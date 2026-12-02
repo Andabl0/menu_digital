@@ -559,6 +559,42 @@ body.dark-mode footer strong {
   color: var(--color-mostaza) !important;
 }
 
+/* Tablas y Summernote en modo oscuro (Panel Admin) */
+body.dark-mode .table {
+  --bs-table-bg: #211916;
+  --bs-table-color: #F7EFE9;
+  --bs-table-border-color: #473731;
+  color: #F7EFE9 !important;
+}
+
+body.dark-mode .table th,
+body.dark-mode .table td {
+  background-color: #211916 !important;
+  color: #F7EFE9 !important;
+  border-color: #473731 !important;
+}
+
+body.dark-mode .note-editor.note-frame {
+  border-color: #473731 !important;
+  background-color: #1a1310 !important;
+}
+
+body.dark-mode .note-toolbar {
+  background-color: #2e2420 !important;
+  border-bottom-color: #473731 !important;
+}
+
+body.dark-mode .note-toolbar .note-btn {
+  background-color: #3a2e29 !important;
+  color: #F7EFE9 !important;
+  border-color: #473731 !important;
+}
+
+body.dark-mode .note-editable {
+  background-color: #1a1310 !important;
+  color: #F7EFE9 !important;
+}
+
 
 
 

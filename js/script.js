@@ -353,6 +353,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Escapar HTML para prevenir XSS al inyectar texto del usuario
+  function escaparHTML(texto) {
+    const div = document.createElement('div');
+    div.textContent = texto || '';
+    return div.innerHTML;
+  }
+
   // Función para pintar la tarjeta verde en pantalla con el Folio real
   function renderizarConfirmacion(pedido) {
     const contenedorResumen = document.querySelector('#resumen-pedido');
@@ -361,22 +368,22 @@ document.addEventListener('DOMContentLoaded', () => {
     let itemsHtml = '';
     if (pedido.items && pedido.items.length) {
       pedido.items.forEach(item => {
-        itemsHtml += `<li><strong>${item.cantidad}x</strong> ${item.nombre} — $${parseFloat(item.subtotal).toFixed(2)} MXN</li>`;
+        itemsHtml += `<li><strong>${parseInt(item.cantidad, 10)}x</strong> ${escaparHTML(item.nombre)} — $${parseFloat(item.subtotal).toFixed(2)} MXN</li>`;
       });
     }
 
     contenedorResumen.innerHTML = `
       <div class="alert alert-success mt-4 p-4 border-2 shadow-sm rounded-4" role="alert">
         <div class="d-flex justify-content-between align-items-center mb-2">
-          <h4 class="alert-heading m-0 fw-bold">🌮 ¡Comanda #${pedido.folio} Confirmada!</h4>
-          <span class="badge bg-success fs-6">$${pedido.total} MXN</span>
+          <h4 class="alert-heading m-0 fw-bold">🌮 ¡Comanda #${parseInt(pedido.folio, 10)} Confirmada!</h4>
+          <span class="badge bg-success fs-6">$${escaparHTML(String(pedido.total))} MXN</span>
         </div>
-        <p class="mb-1"><strong>Cliente:</strong> ${pedido.cliente} (${pedido.telefono})</p>
-        <p class="mb-1"><strong>Servicio:</strong> ${pedido.servicio}</p>
+        <p class="mb-1"><strong>Cliente:</strong> ${escaparHTML(pedido.cliente)} (${escaparHTML(pedido.telefono)})</p>
+        <p class="mb-1"><strong>Servicio:</strong> ${escaparHTML(pedido.servicio)}</p>
         <ul class="mb-1 ps-3">${itemsHtml}</ul>
-        <p class="mb-1"><strong>Indicaciones:</strong> ${pedido.notas || 'Sin notas especiales'}</p>
+        <p class="mb-1"><strong>Indicaciones:</strong> ${escaparHTML(pedido.notas || 'Sin notas especiales')}</p>
         <hr class="my-2">
-        <p class="mb-0 text-muted"><small><i class="fa-solid fa-clock me-1"></i>Registrado a las: ${pedido.fecha}</small></p>
+        <p class="mb-0 text-muted"><small><i class="fa-solid fa-clock me-1"></i>Registrado a las: ${escaparHTML(pedido.fecha)}</small></p>
       </div>
     `;
   }

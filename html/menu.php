@@ -40,7 +40,7 @@ try {
   <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=2.3">
+  <link rel="stylesheet" href="../css/style.css?v=2.4">
 </head>
 
 <body>
@@ -200,7 +200,7 @@ try {
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
   <!-- Script principal de Tacos Andablo (Modo Oscuro) -->
-  <script src="../js/script.js?v=3.0"></script>
+  <script src="../js/script.js?v=3.2"></script>
 </body>
 
 </html>
