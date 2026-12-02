@@ -72,9 +72,7 @@ if (formRegister) {
   });
 }
 
-// ==========================================
-// ALERTAS DE PHP EN LOGIN Y REGISTRO (sin JS inline)
-// ==========================================
+// Alertas enviadas desde PHP en login y registro
 document.addEventListener("DOMContentLoaded", () => {
   const alertaSesion = document.getElementById("session-alert");
   if (!alertaSesion || !alertaSesion.dataset.tipo) return;

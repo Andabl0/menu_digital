@@ -16,9 +16,7 @@ $alerta_tipo = "";
 $alerta_titulo = "";
 $alerta_mensaje = "";
 
-// ==========================================
-// 1. PROCESAR CAMBIO DE AVATAR / FOTO (POST)
-// ==========================================
+// Procesar cambio de avatar o foto de perfil
 if (isset($_POST['btn_guardar_avatar'])) {
     $origen = $_POST['origen_avatar'] ?? '';
 
@@ -115,9 +113,7 @@ if (isset($_POST['btn_guardar_avatar'])) {
     }
 }
 
-// ==========================================
-// 2. PROCESAR ACTUALIZACIÓN DE DATOS (POST)
-// ==========================================
+// Procesar actualizacion de datos del perfil
 if (isset($_POST['btn_actualizar'])) {
     $nombre           = trim($_POST['nombre'] ?? '');
     $apellido_paterno = trim($_POST['apellido_paterno'] ?? '');
@@ -179,9 +175,7 @@ if (isset($_POST['btn_actualizar'])) {
     }
 }
 
-// ==========================================
-// 3. CONSULTAR DATOS FRESCOS DEL USUARIO
-// ==========================================
+// Consultar datos actuales del usuario
 $stmt_consulta = $conn->prepare("SELECT id_usuario, nombre, apellido_paterno, apellido_materno, correo, telefono, foto_perfil, fecha_registro FROM usuarios WHERE id_usuario = ?");
 $stmt_consulta->bind_param("i", $id_usuario);
 $stmt_consulta->execute();
@@ -441,9 +435,7 @@ $_SESSION['foto_perfil'] = $foto_perfil_actual;
         </div>
     </main>
 
-    <!-- ==========================================================
-         MODAL INTERACTIVO: CAMBIAR FOTO / AVATAR (OPCIÓN A + B)
-         ========================================================== -->
+    <!-- Modal para cambiar foto o avatar -->
     <div class="modal fade" id="modalAvatar" tabindex="-1" aria-labelledby="modalAvatarLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content rounded-4 border-0 shadow">

@@ -53,9 +53,7 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
                     <li class="nav-item"><a class="nav-link" href="nosotros.php">Nosotros</a></li>
 
     <?php if ($esta_logueado): ?>
-        <!-- ==============================================
-             OPCIÓN A: USUARIO LOGUEADO (¡Hola, Irving!)
-             ============================================== -->
+        <!-- Usuario logueado -->
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle text-warning fw-bold d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <?php if (!empty($foto_usuario)): ?>
@@ -81,9 +79,7 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
         </li>
 
     <?php else: ?>
-        <!-- ==============================================
-             OPCIÓN B: VISITANTE (Sin sesión)
-             ============================================== -->
+        <!-- Visitante sin sesion -->
         <li class="nav-item">
             <a class="nav-link btn-crunch px-3 py-1 text-white ms-lg-2" href="../php/login.php">
                 <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar Sesión

@@ -1,6 +1,4 @@
-// ==========================================================================
-// MODO OSCURO GLOBAL (ACCESIBILIDAD) CON ANIMACIÓN SUAVE
-// ==========================================================================
+// Modo oscuro global
 function aplicarTemaInicial() {
   const temaGuardado = localStorage.getItem('andablo_theme');
   if (temaGuardado === 'dark') {
@@ -62,9 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // PEDIDOS (Multi-producto con steppers)
-  // ==========================================
+  // Pedidos multiproducto
   const formulario = document.querySelector('#form-pedido');
   const contenedorResumen = document.querySelector('#resumen-pedido');
 
@@ -385,9 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
 
-  // ==========================================
-  // PERFIL DE USUARIO (Ojitos, Avatares, Foto, Logout y Alertas)
-  // ==========================================
+  // Logica del perfil de usuario
   const formPerfil = document.getElementById('form-perfil');
   if (formPerfil) {
     // 1. Mostrar / ocultar contraseñas (ojito)

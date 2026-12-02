@@ -86,9 +86,7 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
         <form id="form-pedido" novalidate>
             <div class="row g-4">
 
-                <!-- ==============================================
-                     COLUMNA IZQUIERDA: FORMULARIO INTERACTIVO (7 cols)
-                     ============================================== -->
+                <!-- Columna izquierda: formulario de pedido -->
                 <div class="col-12 col-lg-7">
 
                     <!-- SECCIÓN 1: DATOS DE ENTREGA -->
@@ -250,9 +248,7 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
 
                 </div>
 
-                <!-- ==============================================
-                     COLUMNA DERECHA: TICKET TAQUERO EN VIVO (5 cols)
-                     ============================================== -->
+                <!-- Columna derecha: ticket en vivo -->
                 <div class="col-12 col-lg-5">
                     <div class="ticket-card">
                         <!-- Cabecera del Ticket -->

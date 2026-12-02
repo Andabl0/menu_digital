@@ -19,21 +19,16 @@ if (isset($_POST['btn_login'])) {
     // Validamos que no vengan vacíos
     if (!empty($correo) && !empty($password)) {
 
-        // 4. CONSULTA PREPARADA CON EL '?' (Ciberseguridad contra Inyección SQL)
+        // Consulta preparada para evitar inyeccion SQL
         $stmt = $conn->prepare("SELECT id_usuario, nombre, password, foto_perfil FROM usuarios WHERE correo = ?");
-        $stmt->bind_param("s", $correo); // "s" = string (texto)
+        $stmt->bind_param("s", $correo);
         $stmt->execute();
         $resultado = $stmt->get_result();
 
-        // 5. ¿El correo existe en la base de datos?
         if ($resultado->num_rows > 0) {
             $usuario = $resultado->fetch_assoc();
 
-            // 6. VERIFICAR LA CONTRASEÑA ENCRIPTADA
             if (password_verify($password, $usuario['password'])) {
-                
-                // 🎉 ¡LOGIN CORRECTO!
-                // Guardamos los datos en la memoria de la sesión
                 $_SESSION['id_usuario']  = $usuario['id_usuario'];
                 $_SESSION['nombre']      = $usuario['nombre'];
                 $_SESSION['foto_perfil'] = $usuario['foto_perfil'] ?? null;
