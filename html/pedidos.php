@@ -60,6 +60,13 @@ $productos = $res_productos->fetch_all(MYSQLI_ASSOC);
                         <li class="nav-item"><a class="nav-link" href="promociones.php">Promociones</a></li>
                         <li class="nav-item"><a class="nav-link active" href="pedidos.php">Pedidos</a></li>
                         <li class="nav-item"><a class="nav-link" href="nosotros.php">Nosotros</a></li>
+                        <?php if (($_SESSION['rol'] ?? 'cliente') === 'admin'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold" href="../php/admin_productos.php">
+                                <i class="fa-solid fa-shield-halved me-1"></i> Panel Admin
+                            </a>
+                        </li>
+                        <?php endif; ?>
                         <li class="nav-item">
                             <a class="nav-link" href="../php/perfil.php">
                                 <?php if (!empty($foto_usuario)): ?>

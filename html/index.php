@@ -6,6 +6,7 @@ session_start();
 $esta_logueado  = isset($_SESSION['id_usuario']);
 $nombre_usuario = $_SESSION['nombre'] ?? '';
 $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
+$rol_usuario    = $_SESSION['rol'] ?? 'cliente';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -51,6 +52,13 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
                     <li class="nav-item"><a class="nav-link" href="promociones.php">Promociones</a></li>
                     <li class="nav-item"><a class="nav-link" href="pedidos.php">Pedidos</a></li>
                     <li class="nav-item"><a class="nav-link" href="nosotros.php">Nosotros</a></li>
+                    <?php if ($esta_logueado && $rol_usuario === 'admin'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold" href="../php/admin_productos.php">
+                                <i class="fa-solid fa-shield-halved me-1"></i> Panel Admin
+                            </a>
+                        </li>
+                    <?php endif; ?>
 
     <?php if ($esta_logueado): ?>
         <!-- Usuario logueado -->
@@ -69,6 +77,18 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
                         <i class="fa-solid fa-id-badge me-2 text-danger"></i>Mi Perfil
                     </a>
                 </li>
+                <?php if ($rol_usuario === 'admin'): ?>
+                <li>
+                    <a class="dropdown-item py-2" href="../php/admin_productos.php">
+                        <i class="fa-solid fa-toolbox me-2 text-warning"></i>Administrar Menú
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item py-2" href="../php/admin_pedidos.php">
+                        <i class="fa-solid fa-clipboard-list me-2 text-warning"></i>Pedidos Pendientes
+                    </a>
+                </li>
+                <?php endif; ?>
                 <li><hr class="dropdown-divider"></li>
                 <li>
                     <a class="dropdown-item py-2 text-danger fw-bold" href="../php/logout.php">

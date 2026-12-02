@@ -3,6 +3,7 @@ session_start();
 $esta_logueado  = isset($_SESSION['id_usuario']);
 $nombre_usuario = $_SESSION['nombre'] ?? '';
 $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
+$rol_usuario    = $_SESSION['rol'] ?? 'cliente';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -39,6 +40,13 @@ $foto_usuario   = $_SESSION['foto_perfil'] ?? null;
                         <li class="nav-item"><a class="nav-link active" href="promociones.php">Promociones</a></li>
                         <li class="nav-item"><a class="nav-link" href="pedidos.php">Pedidos</a></li>
                         <li class="nav-item"><a class="nav-link" href="nosotros.php">Nosotros</a></li>
+                        <?php if ($esta_logueado && $rol_usuario === 'admin'): ?>
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-bold" href="../php/admin_productos.php">
+                                    <i class="fa-solid fa-shield-halved me-1"></i> Panel Admin
+                                </a>
+                            </li>
+                        <?php endif; ?>
 
                         <?php if ($esta_logueado): ?>
                             <li class="nav-item dropdown">

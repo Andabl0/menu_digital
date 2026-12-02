@@ -245,6 +245,13 @@ $_SESSION['foto_perfil'] = $foto_perfil_actual;
                         <li class="nav-item"><a class="nav-link" href="../html/promociones.php">Promociones</a></li>
                         <li class="nav-item"><a class="nav-link" href="../html/pedidos.php">Pedidos</a></li>
                         <li class="nav-item"><a class="nav-link" href="../html/nosotros.php">Nosotros</a></li>
+                        <?php if (($_SESSION['rol'] ?? 'cliente') === 'admin'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold" href="admin_productos.php">
+                                <i class="fa-solid fa-shield-halved me-1"></i> Panel Admin
+                            </a>
+                        </li>
+                        <?php endif; ?>
                         <li class="nav-item">
                             <a class="nav-link active" href="perfil.php">
                                 <?php if (!empty($foto_perfil_actual)): ?>
