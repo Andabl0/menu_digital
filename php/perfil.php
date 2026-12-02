@@ -551,121 +551,15 @@ $_SESSION['foto_perfil'] = $foto_perfil_actual;
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
 
-    <!-- Script Global de Tacos Andablo (Modo Oscuro Universal) -->
-    <script src="../js/script.js?v=3.0"></script>
+    <!-- Script Global de Tacos Andablo (Modo Oscuro y Perfil) -->
+    <script src="../js/script.js?v=3.1"></script>
 
-    <!-- Script de Interacciones específicas de Perfil -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // ==========================================
-            // 1. MOSTRAR / OCULTAR CONTRASEÑAS (OJITO)
-            // ==========================================
-            const toggleButtons = document.querySelectorAll('.btn-toggle-pass');
-            toggleButtons.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    const targetId = this.getAttribute('data-target');
-                    const input = document.getElementById(targetId);
-                    const icon = this.querySelector('i');
-
-                    if (input.type === 'password') {
-                        input.type = 'text';
-                        icon.classList.remove('fa-eye');
-                        icon.classList.add('fa-eye-slash');
-                    } else {
-                        input.type = 'password';
-                        icon.classList.remove('fa-eye-slash');
-                        icon.classList.add('fa-eye');
-                    }
-                });
-            });
-
-            // ==========================================
-            // 2. SELECCIÓN DE AVATAR EN LA GALERÍA
-            // ==========================================
-            const itemsGaleria = document.querySelectorAll('.avatar-picker-item');
-            const inputOculto = document.getElementById('input_avatar_elegido');
-
-            itemsGaleria.forEach(item => {
-                item.addEventListener('click', function () {
-                    itemsGaleria.forEach(i => i.classList.remove('active'));
-                    this.classList.add('active');
-                    if (inputOculto) {
-                        inputOculto.value = this.getAttribute('data-src');
-                    }
-                });
-            });
-
-            // ==========================================
-            // 3. VISTA PREVIA DE SUBIDA DE IMAGEN
-            // ==========================================
-            const inputArchivo = document.getElementById('foto_archivo');
-            const previewContainer = document.getElementById('preview-container');
-            const previewText = document.getElementById('preview-text');
-
-            if (inputArchivo) {
-                inputArchivo.addEventListener('change', function () {
-                    const file = this.files[0];
-                    if (file) {
-                        if (file.size > 3 * 1024 * 1024) {
-                            Swal.fire({
-                                icon: 'warning',
-                                title: 'Imagen muy pesada',
-                                text: 'El archivo supera el límite de 3MB. Por favor elige otra foto.',
-                                confirmButtonColor: '#C8281E'
-                            });
-                            this.value = '';
-                            return;
-                        }
-                        const reader = new FileReader();
-                        reader.onload = function (e) {
-                            previewContainer.innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
-                            if (previewText) previewText.textContent = file.name;
-                        };
-                        reader.readAsDataURL(file);
-                    }
-                });
-            }
-
-            // ==========================================
-            // 4. CONFIRMACIÓN PARA CERRAR SESIÓN
-            // ==========================================
-            const btnLogout = document.getElementById('btn-logout');
-            if (btnLogout) {
-                btnLogout.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    Swal.fire({
-                        title: '¿Cerrar sesión?',
-                        text: "Tendrás que volver a ingresar tus credenciales para acceder a tu perfil.",
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonColor: '#C8281E',
-                        cancelButtonColor: '#6c757d',
-                        confirmButtonText: 'Sí, salir',
-                        cancelButtonText: 'Cancelar'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            window.location.href = 'logout.php';
-                        }
-                    });
-                });
-            }
-        });
-    </script>
-
-    <!-- Disparador de Alertas PHP con SweetAlert2 -->
     <?php if (!empty($alerta_tipo)): ?>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            Swal.fire({
-                icon: '<?= $alerta_tipo ?>',
-                title: '<?= $alerta_titulo ?>',
-                text: '<?= $alerta_mensaje ?>',
-                confirmButtonColor: '#C8281E',
-                timer: <?= $alerta_tipo === 'success' ? '3000' : '5000' ?>,
-                timerProgressBar: true
-            });
-        });
-    </script>
+        <div id="alerta-perfil" class="d-none"
+             data-tipo="<?= htmlspecialchars($alerta_tipo) ?>"
+             data-titulo="<?= htmlspecialchars($alerta_titulo) ?>"
+             data-mensaje="<?= htmlspecialchars($alerta_mensaje) ?>">
+        </div>
     <?php endif; ?>
 
 </body>

@@ -384,4 +384,110 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
   }
+
+  // ==========================================
+  // PERFIL DE USUARIO (Ojitos, Avatares, Foto, Logout y Alertas)
+  // ==========================================
+  const formPerfil = document.getElementById('form-perfil');
+  if (formPerfil) {
+    // 1. Mostrar / ocultar contraseñas (ojito)
+    document.querySelectorAll('.btn-toggle-pass').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const targetId = this.getAttribute('data-target');
+        const input = document.getElementById(targetId);
+        const icon = this.querySelector('i');
+
+        if (input && icon) {
+          if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+          } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+          }
+        }
+      });
+    });
+
+    // 2. Selección de avatar en la galería
+    const itemsGaleria = document.querySelectorAll('.avatar-picker-item');
+    const inputOculto = document.getElementById('input_avatar_elegido');
+    itemsGaleria.forEach(item => {
+      item.addEventListener('click', function () {
+        itemsGaleria.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        if (inputOculto) {
+          inputOculto.value = this.getAttribute('data-src');
+        }
+      });
+    });
+
+    // 3. Vista previa de subida de imagen
+    const inputArchivo = document.getElementById('foto_archivo');
+    const previewContainer = document.getElementById('preview-container');
+    const previewText = document.getElementById('preview-text');
+
+    if (inputArchivo) {
+      inputArchivo.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+          if (file.size > 3 * 1024 * 1024) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'Imagen muy pesada',
+              text: 'El archivo supera el límite de 3MB. Por favor elige otra foto.',
+              confirmButtonColor: '#C8281E'
+            });
+            this.value = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            if (previewContainer) {
+              previewContainer.innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+            }
+            if (previewText) previewText.textContent = file.name;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    // 4. Confirmación para cerrar sesión
+    const btnLogout = document.getElementById('btn-logout');
+    if (btnLogout) {
+      btnLogout.addEventListener('click', function (e) {
+        e.preventDefault();
+        Swal.fire({
+          title: '¿Cerrar sesión?',
+          text: 'Tendrás que volver a ingresar tus credenciales para acceder a tu perfil.',
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonColor: '#C8281E',
+          cancelButtonColor: '#6c757d',
+          confirmButtonText: 'Sí, salir',
+          cancelButtonText: 'Cancelar'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = 'logout.php';
+          }
+        });
+      });
+    }
+
+    // 5. Disparar alertas enviadas desde PHP (sin JS inline)
+    const alertaPerfil = document.getElementById('alerta-perfil');
+    if (alertaPerfil && alertaPerfil.dataset.tipo) {
+      Swal.fire({
+        icon: alertaPerfil.dataset.tipo,
+        title: alertaPerfil.dataset.titulo || '',
+        text: alertaPerfil.dataset.mensaje || '',
+        confirmButtonColor: '#C8281E',
+        timer: alertaPerfil.dataset.tipo === 'success' ? 3000 : 5000,
+        timerProgressBar: true
+      });
+    }
+  }
 });
